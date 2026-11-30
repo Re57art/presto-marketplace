@@ -62,3 +62,17 @@ test('a card falls back to the original photo until the resized one exists', fun
 
     $this->get(route('article.index'))->assertSee($image->getUrl(400, 300), false);
 });
+
+test('the search bar preselects the category being browsed or searched', function () {
+    $category = App\Models\Category::factory()->create();
+
+    $this->get(route('article.byCategory', $category))
+        ->assertSee('<option value="'.$category->id.'" selected', false);
+
+    $this->get(route('article.search', ['category' => $category->id, 'query' => 'lampada']))
+        ->assertSee('<option value="'.$category->id.'" selected', false)
+        ->assertSee('value="lampada"', false);
+
+    $this->get(route('article.index'))
+        ->assertDontSee('<option value="'.$category->id.'" selected', false);
+});
