@@ -9,6 +9,7 @@ use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\URL;
 
 class BecomeRevisor extends Mailable
 {
@@ -25,8 +26,11 @@ class BecomeRevisor extends Mailable
 
     public string $curriculumName;
 
-    public function __construct(User $user, string $why, ?string $pastExperience, string $curriculum, string $curriculumName)
+    public string $token;
+
+    public function __construct(User $user, string $why, ?string $pastExperience, string $curriculum, string $curriculumName, string $token)
     {
+        $this->token = $token;
         $this->user = $user;
         $this->why = $why;
         $this->pastExperience = $pastExperience;
@@ -51,6 +55,10 @@ class BecomeRevisor extends Mailable
     {
         return new Content(
             view: 'mail.become-revisor',
+            with: [
+                // firma solo su percorso e parametri: il link resta valido anche se l'host cambia (proxy, APP_URL)
+                'confirmUrl' => url(URL::temporarySignedRoute('admin.confirmRevisor', now()->addDays(7), ['token' => $this->token], absolute: false)),
+            ],
         );
     }
 

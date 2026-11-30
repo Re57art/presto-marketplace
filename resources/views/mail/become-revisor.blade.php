@@ -68,9 +68,9 @@
 
                 <!-- Header -->
                 <tr>
-                    <td align="center" style="background-color:#d97841; padding:28px 24px;">
-                        <span style="font-family:Georgia,'Times New Roman',serif; font-size:26px; color:#ffffff; letter-spacing:0.5px;">Presto<span
-                                    style="color:#f2c7b1;">.it</span></span>
+                    <td align="center" style="background-color:#ffffff; padding:28px 24px; border-bottom:1px solid #e4dfd6;">
+                        <span style="font-family:Georgia,'Times New Roman',serif; font-size:28px; color:#59785b;">Presto<span
+                                    style="color:#b25724;">.it</span></span>
                     </td>
                 </tr>
 
@@ -93,32 +93,32 @@
 
                         <!-- Info card -->
                         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-                               style="background-color:#e9e1d3; border-radius:8px;">
+                               style="background-color:#F8F6F0; border:1px solid #e4dfd6; border-radius:8px;">
                             <tr>
                                 <td style="padding:20px 24px;">
                                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                                         <tr>
-                                            <td style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#8a8478; letter-spacing:0.5px; padding-bottom:2px;">
-                                                NOME
+                                            <td style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#7a746c; padding-bottom:2px;">
+                                                Nome
                                             </td>
                                         </tr>
                                         <tr>
                                             <td style="font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#56514b; padding-bottom:16px;">{{ $user->name }}</td>
                                         </tr>
                                         <tr>
-                                            <td style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#8a8478; letter-spacing:0.5px; padding-bottom:2px;">
-                                                EMAIL
+                                            <td style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#7a746c; padding-bottom:2px;">
+                                                Email
                                             </td>
                                         </tr>
                                         <tr>
                                             <td style="font-family:Arial,Helvetica,sans-serif; font-size:15px; color:#56514b; padding-bottom:16px;">
                                                 <a href="mailto:{{ $user->email }}"
-                                                   style="color:#d97841; text-decoration:none;">{{ $user->email }}</a>
+                                                   style="color:#b25724; text-decoration:none;">{{ $user->email }}</a>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#8a8478; letter-spacing:0.5px; padding-bottom:2px;">
-                                                PERCHÉ VUOLE DIVENTARE REVISORE
+                                            <td style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#7a746c; padding-bottom:2px;">
+                                                Perché vuole diventare revisore
                                             </td>
                                         </tr>
                                         <tr>
@@ -128,8 +128,8 @@
                                         </tr>
                                         @if ($pastExperience)
                                             <tr>
-                                                <td style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#8a8478; letter-spacing:0.5px; padding-bottom:2px;">
-                                                    ESPERIENZE E COMPETENZE
+                                                <td style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#7a746c; padding-bottom:2px;">
+                                                    Esperienze e competenze
                                                 </td>
                                             </tr>
                                             <tr>
@@ -158,15 +158,15 @@
                     <td align="center" style="padding:28px 40px 40px 40px;">
                         <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                             <tr>
-                                <td align="center" style="border-radius:6px; background-color:#d97841;">
+                                <td align="center" style="border-radius:6px; background-color:#b25724;">
                                     <!--[if mso]>
-                                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ route('admin.confirmRevisor', $user) }}" style="height:46px;v-text-anchor:middle;width:240px;" arcsize="12%" stroke="f" fillcolor="#d97841">
+                                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ $confirmUrl }}" style="height:46px;v-text-anchor:middle;width:240px;" arcsize="12%" stroke="f" fillcolor="#b25724">
                                     <w:anchorlock/>
                                     <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">Rendi revisore</center>
                                     </v:roundrect>
                                     <![endif]-->
                                     <!--[if !mso]><!-->
-                                    <a href="{{ route('admin.confirmRevisor', $user) }}"
+                                    <a href="{{ $confirmUrl }}"
                                        style="display:inline-block; padding:14px 32px; font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:bold; color:#ffffff; text-decoration:none; border-radius:6px;">Rendi
                                         revisore</a>
                                     <!--<![endif]-->

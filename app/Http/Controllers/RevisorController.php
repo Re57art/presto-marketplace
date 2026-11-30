@@ -174,6 +174,8 @@ class RevisorController extends Controller
 
         RateLimiter::hit($key, 3600);
 
+        $token = Auth::user()->createRevisorRequestToken();
+
         $file = $request->file('curriculum');
         $admins = User::where('is_admin', true)->pluck('email');
 
@@ -184,6 +186,7 @@ class RevisorController extends Controller
                 $request->validated('pastExperience'),
                 $file->get(),
                 $file->getClientOriginalName(),
+                $token,
             ));
         }
 

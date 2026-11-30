@@ -60,8 +60,8 @@ Route::middleware(['auth', 'isRevisor'])->group(function () {
 // solo admin
 Route::middleware(['auth', 'isAdmin'])->group(function () {
     // la mail può aprire solo un link (GET), quindi la promozione passa da una pagina di conferma
-    Route::get('/admin/revisori/{user}', [AdminController::class, 'confirmRevisor'])->name('admin.confirmRevisor');
-    Route::post('/admin/revisori/{user}', [AdminController::class, 'makeRevisor'])->name('admin.makeRevisor');
+    Route::get('/admin/candidature/{token}', [AdminController::class, 'confirmRevisor'])->middleware('signed:relative')->name('admin.confirmRevisor');
+    Route::post('/admin/candidature/{token}', [AdminController::class, 'makeRevisor'])->name('admin.makeRevisor');
 });
 
 // messaggi tra acquirente e venditore

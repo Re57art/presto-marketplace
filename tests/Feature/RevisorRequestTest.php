@@ -72,7 +72,7 @@ test('the CV must be a document', function () {
 });
 
 test('the mail attaches the CV with its original name', function () {
-    $mail = new BecomeRevisor(User::factory()->create(), 'Motivazione', null, '%PDF-1.4 cv', 'cv.pdf');
+    $mail = new BecomeRevisor(User::factory()->create(), 'Motivazione', null, '%PDF-1.4 cv', 'cv.pdf', 'token');
 
     $mail->assertHasAttachedData('%PDF-1.4 cv', 'cv.pdf');
 });
