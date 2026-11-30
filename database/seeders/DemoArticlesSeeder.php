@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\Likelihood;
 use App\Models\Article;
 use App\Models\Category;
+use App\Models\ReviewLog;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
@@ -60,6 +61,7 @@ class DemoArticlesSeeder extends Seeder
         ],
         [
             'title' => 'Giacca in pelle vintage',
+            'rejected' => true,
             'category' => 'Abbigliamento',
             'city' => 'Palermo',
             'price' => 89.99,
@@ -91,6 +93,7 @@ class DemoArticlesSeeder extends Seeder
         ],
         [
             'title' => 'Felpa con cappuccio oversize',
+            'rejected' => true,
             'category' => 'Abbigliamento',
             'city' => 'Firenze',
             'price' => 34.99,
@@ -449,7 +452,10 @@ class DemoArticlesSeeder extends Seeder
         }
         Article::where('user_id', $user->id)->delete();
 
-        foreach ($this->articles as $data) {
+        mt_srand(42);
+        $revisors = User::whereIn('email', ['revisor1@presto.it', 'revisor2@presto.it'])->get()->values();
+
+        foreach ($this->articles as $index => $data) {
             $article = Article::create([
                 'title' => $data['title'],
                 'city' => $data['city'],
@@ -462,9 +468,37 @@ class DemoArticlesSeeder extends Seeder
             ]);
 
             $this->attachImages($article, $data);
+            $this->seedHistory($article, $user, $revisors, $index, $data['rejected'] ?? false);
         }
 
         $this->command?->info('Creati '.count($this->articles).' articoli demo.');
+    }
+
+    /**
+     * Storia di revisione credibile: invio, eventuale rifiuto e correzione, poi la decisione finale.
+     */
+    protected function seedHistory(Article $article, User $seller, $revisors, int $index, bool $rejected = false): void
+    {
+        $revisor = fn () => $revisors->isNotEmpty() ? $revisors[mt_rand(0, $revisors->count() - 1)] : null;
+
+        $at = now()->subDays(45 - $index)->setTime(mt_rand(8, 21), mt_rand(0, 59));
+        $article->forceFill(['created_at' => $at])->saveQuietly();
+        ReviewLog::record($article, ReviewLog::SUBMITTED, $seller, at: $at);
+
+        $at = $at->copy()->addMinutes(mt_rand(40, 600));
+
+        if (! $rejected && $index % 9 === 4) {
+            ReviewLog::record($article, ReviewLog::REJECTED, $revisor(), at: $at);
+            $at = $at->copy()->addHours(mt_rand(12, 30));
+            ReviewLog::record($article, ReviewLog::RESUBMITTED, $seller, at: $at);
+            $at = $at->copy()->addMinutes(mt_rand(30, 300));
+        }
+
+        $accepted = ! $rejected;
+        ReviewLog::record($article, $accepted ? ReviewLog::ACCEPTED : ReviewLog::REJECTED, $revisor(), at: $at);
+
+        $article->forceFill(['is_accepted' => $accepted, 'updated_at' => $at])->saveQuietly();
+        $article->searchable();
     }
 
     protected function attachImages(Article $article, array $data): void
@@ -478,6 +512,7 @@ class DemoArticlesSeeder extends Seeder
 
             Storage::disk('public')->put($path, file_get_contents($source));
             Storage::disk('public')->put("articles/{$article->id}/crop_400x300_{$n}-{$file}", file_get_contents($crop));
+            Storage::disk('public')->put("articles/{$article->id}/crop_1200x900_{$n}-{$file}", file_get_contents(resource_path("images/demo-articles/crop_1200x900/{$file}")));
 
             $article->images()->create(['path' => $path])->forceFill([
                 'labels' => $data['labels'],

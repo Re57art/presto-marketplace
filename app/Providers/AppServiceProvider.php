@@ -5,7 +5,7 @@ namespace App\Providers;
 use App\Models\Category;
 use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Console\Events\CommandFinished;
+use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
@@ -43,8 +43,9 @@ class AppServiceProvider extends ServiceProvider
         });
 
         /* Quando viene lanciato migrate:fresh o migrate:refresh elimina le immagini orfane in storage. */
-        Event::listen(function (CommandFinished $event) {
-            if ($event->exitCode === 0 && in_array($event->command, ['migrate:fresh', 'migrate:refresh'], true)) {
+        // all'avvio e non alla fine: con --seed le immagini appena create verrebbero cancellate
+        Event::listen(function (CommandStarting $event) {
+            if (in_array($event->command, ['migrate:fresh', 'migrate:refresh'], true)) {
                 Storage::disk('public')->deleteDirectory('articles');
             }
         });
