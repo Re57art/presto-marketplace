@@ -32,7 +32,6 @@ return [
     'search' => 'Buscar',
 
     // all listings
-    'browseAllDealsPublishedOnPresto.it.' => 'Explora todas las ofertas en Presto.it',
     'noArticles' => 'Parece que todavía no hay anuncios... ¡Sé el primero en crear uno!',
 
     // categories
@@ -118,7 +117,6 @@ return [
 
     // home - latest articles
     'latestArticles' => 'Descubre los últimos anuncios',
-    'browseLatestArticles' => 'Explora las ofertas más recientes publicadas en Presto.it.',
     'viewAll' => 'Ver todos',
     'noArticlesYet' => 'Parece que aún no hay anuncios... ¡Crea el primero!',
 
@@ -165,7 +163,6 @@ return [
     'noArticlesToReview' => 'No hay anuncios que moderar',
 
     // my listings
-    'manageListings' => 'Gestiona los anuncios que has publicado en Presto.it',
     'newListing' => 'Nuevo anuncio',
     'listingAccepted' => 'Anuncio aceptado',
     'noListingsYet' => 'Todavía no has publicado ningún anuncio.',
@@ -193,12 +190,10 @@ return [
 
     // favorites
     'myFavorites' => 'Mis favoritos',
-    'hereYouCanFindAllSavedListings' => 'Aquí encontrarás todos los anuncios que has guardado.',
     'noFavoriteListingsYet' => 'Todavía no has añadido ningún anuncio a tus favoritos.',
 
     // register
     'Register' => 'Regístrate',
-    'EnterYourDetails' => 'Introduce tus datos',
     'Name' => 'Nombre',
     'Email' => 'Correo electrónico',
     'Password' => 'Contraseña',
@@ -234,7 +229,6 @@ return [
     'editArticle' => 'Editar anuncio',
 
     // listings by category
-    'allArticlesInCategory' => 'Todos los anuncios de la categoría :category.',
 
     // carousel / pagination
     'previous' => 'Anterior',
@@ -286,7 +280,6 @@ return [
     'queueEdits' => 'modificación|modificaciones',
 
     // impostazioni e autenticazione
-    'settingsSubtitle' => 'Gestiona tu perfil, tu contraseña y la seguridad de tu cuenta.',
     'profileInformation' => 'Información del perfil',
     'profileInformationText' => 'Actualiza el nombre y la dirección de correo electrónico de tu cuenta.',
     'emailChangeNotice' => 'Si cambias el correo electrónico, tendrás que verificarlo de nuevo antes de publicar anuncios.',
@@ -347,7 +340,7 @@ return [
     'removeImage' => 'Eliminar imagen',
 
     // messaggi, offerte e revisione
-    'messagesSubtitle' => 'Tus conversaciones con compradores y vendedores.',
+    'selectConversation' => 'Selecciona una conversación para leerla.',
     'noConversationsYet' => 'Todavía no tienes conversaciones. Encuentra un anuncio que te guste y contacta con el vendedor.',
     'noMessagesYet' => 'Aún no hay mensajes. Escribe el primero.',
     'backToMessages' => 'Todos los mensajes',

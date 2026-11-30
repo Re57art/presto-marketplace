@@ -2,8 +2,7 @@
     <section class="container my-5">
 
         <div class="mb-4">
-            <h1>{{ __('ui.allArticles') }}</h1>
-            <p class="mb-0">{{ __('ui.browseAllDealsPublishedOnPresto.it.')}}</p>
+            <h1 class="mb-0">{{ __('ui.allArticles') }}</h1>
         </div>
 
         <x-article.grid :articles="$articles">{{ __('ui.noArticles') }}</x-article.grid>

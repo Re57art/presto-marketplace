@@ -23,8 +23,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-8 mx-auto my-5">
-                <h1 class="text-secondary">{{ __('ui.settings') }}</h1>
-                <p class="lead">{{ __('ui.settingsSubtitle') }}</p>
+                <h1 class="mb-4">{{ __('ui.settings') }}</h1>
 
                 @if($statusMessage)
                     <div class="alert alert-success" role="status">{{ $statusMessage }}</div>

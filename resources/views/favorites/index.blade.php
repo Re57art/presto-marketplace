@@ -3,11 +3,7 @@
 
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h1>{{ __('ui.myFavorites')}}</h1>
-
-                <p class="mb-0">
-                    {{ __('ui.hereYouCanFindAllSavedListings')}}
-                </p>
+                <h1 class="mb-0">{{ __('ui.myFavorites')}}</h1>
             </div>
         </div>
 

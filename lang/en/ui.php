@@ -32,7 +32,6 @@ return [
     'search' => 'Search',
 
     // all listings
-    'browseAllDealsPublishedOnPresto.it.' => 'Browse all deals on Presto.it.',
     'noArticles' => 'It looks like there are no listings yet... Be the first to create one!',
 
     // categories
@@ -118,7 +117,6 @@ return [
 
     // home - latest articles
     'latestArticles' => 'Discover the latest articles',
-    'browseLatestArticles' => 'Browse the latest articles posted on Presto.it.',
     'viewAll' => 'View all',
     'noArticlesYet' => 'It seems there are no articles yet... Create the first one!',
 
@@ -165,7 +163,6 @@ return [
     'noArticlesToReview' => 'There are no listings to moderate',
 
     // my listings
-    'manageListings' => 'Manage the listings you have published on Presto.it',
     'newListing' => 'New listing',
     'listingAccepted' => 'Listing accepted',
     'noListingsYet' => 'You have not published any listings yet.',
@@ -193,12 +190,10 @@ return [
 
     // favorites
     'myFavorites' => 'My favorites',
-    'hereYouCanFindAllSavedListings' => 'Here you can find all the listings you have saved.',
     'noFavoriteListingsYet' => 'You haven\'t added any listings to your favorites yet.',
 
     // register
     'Register' => 'Register',
-    'EnterYourDetails' => 'Enter your details',
     'Name' => 'Name',
     'Email' => 'Email',
     'Password' => 'Password',
@@ -234,7 +229,6 @@ return [
     'editArticle' => 'Edit listing',
 
     // listings by category
-    'allArticlesInCategory' => 'All listings in the :category category.',
 
     // carousel / pagination
     'previous' => 'Previous',
@@ -286,7 +280,6 @@ return [
     'queueEdits' => 'edit|edits',
 
     // impostazioni e autenticazione
-    'settingsSubtitle' => 'Manage your profile, password and account security.',
     'profileInformation' => 'Profile information',
     'profileInformationText' => 'Update your account\'s name and email address.',
     'emailChangeNotice' => 'If you change your email you will need to verify it again before posting listings.',
@@ -347,7 +340,7 @@ return [
     'removeImage' => 'Remove image',
 
     // messaggi, offerte e revisione
-    'messagesSubtitle' => 'Your conversations with buyers and sellers.',
+    'selectConversation' => 'Select a conversation to read it.',
     'noConversationsYet' => 'You have no conversations yet. Find a listing you like and contact the seller.',
     'noMessagesYet' => 'No messages yet. Write the first one.',
     'backToMessages' => 'All messages',

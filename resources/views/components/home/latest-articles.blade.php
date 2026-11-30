@@ -1,9 +1,6 @@
 <section class="container py-4 my-4">
-    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
-        <div>
-            <h2 class="mb-1">{{ __('ui.latestArticles') }}</h2>
-            <p class="mb-0">{{ __('ui.browseLatestArticles') }}</p>
-        </div>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <h2 class="mb-0">{{ __('ui.latestArticles') }}</h2>
         <a href="{{ route('article.index') }}" class="btn btn-outline-secondary">{{ __('ui.viewAll') }}</a>
     </div>
 

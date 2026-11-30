@@ -3,10 +3,7 @@
 
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
-                <h1>{{ __('ui.myListings') }}</h1>
-                <p class=" mb-0">
-                    {{ __('ui.manageListings') }}
-                </p>
+                <h1 class="mb-0">{{ __('ui.myListings') }}</h1>
             </div>
 
             <a href="{{ route('article.create') }}" class="btn btn-primary">

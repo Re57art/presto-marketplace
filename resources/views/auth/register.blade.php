@@ -2,8 +2,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-6 my-5 mx-auto card-login rounded p-5">
-                <h1 class="text-secondary">{{ __('ui.Register') }}</h1>
-                <p class="lead">{{ __('ui.EnterYourDetails') }}</p>
+                <h1>{{ __('ui.Register') }}</h1>
 
                 <form action="{{ route('register') }}" method="POST" class="mt-5">
                     @csrf
