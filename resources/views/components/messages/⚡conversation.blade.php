@@ -276,6 +276,7 @@ new class extends Component {
     private function refreshThread(): void
     {
         unset($this->thread, $this->acceptedOffer, $this->canMakeOffer);
+        $this->dispatch('conversation-updated');
     }
 
     protected function messages(): array
@@ -308,7 +309,7 @@ new class extends Component {
     $initial = fn ($name) => mb_strtoupper(mb_substr($name, 0, 1));
     $status = [
         'pending' => ['ui.offerPending', 'fa-hourglass-half', 'text-body-secondary'],
-        'accepted' => ['ui.offerAccepted', 'fa-circle-check', 'text-success-emphasis'],
+        'accepted' => ['ui.offerAccepted', 'fa-circle-check', 'text-secondary-emphasis'],
         'declined' => ['ui.offerDeclined', 'fa-circle-xmark', 'text-danger-emphasis'],
         'countered' => ['ui.offerCountered', 'fa-arrow-right-arrow-left', 'text-body-secondary'],
     ];
@@ -342,9 +343,9 @@ new class extends Component {
 
     @if($this->acceptedOffer)
         <div class="d-flex gap-2 align-items-start px-3 py-2 border-bottom deal-banner" role="status">
-            <i class="fa-solid fa-handshake text-success mt-1" aria-hidden="true"></i>
+            <i class="fa-solid fa-handshake text-secondary mt-1" aria-hidden="true"></i>
             <div class="small">
-                <p class="fw-semibold text-success-emphasis mb-0">{{ __('ui.dealReached', ['amount' => $money($this->acceptedOffer->offer_amount)]) }}</p>
+                <p class="fw-semibold text-secondary-emphasis mb-0">{{ __('ui.dealReached', ['amount' => $money($this->acceptedOffer->offer_amount)]) }}</p>
                 <p class="text-body-secondary mb-0">{{ $iAmBuyer ? __('ui.dealNextStepBuyer') : __('ui.dealNextStepSeller') }}</p>
             </div>
         </div>

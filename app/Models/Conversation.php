@@ -51,6 +51,18 @@ class Conversation extends Model
         return $query->where(fn (Builder $q) => $q->where('buyer_id', $user->id)->orWhere('seller_id', $user->id));
     }
 
+    public function scopeInboxFor(Builder $query, User $user): Builder
+    {
+        // il venditore vede la conversazione solo quando l'acquirente ha scritto qualcosa
+        return $query->forUser($user)
+            ->where(fn (Builder $q) => $q->where('buyer_id', $user->id)->orWhereHas('messages'))
+            ->with(['article.images', 'buyer', 'seller', 'latestMessage'])
+            ->withCount(['messages as unread_count' => fn ($q) => $q
+                ->where('sender_id', '!=', $user->id)
+                ->whereNull('read_at')])
+            ->latest('updated_at');
+    }
+
     public function isParticipant(User $user): bool
     {
         return $user->id === $this->buyer_id || $user->id === $this->seller_id;

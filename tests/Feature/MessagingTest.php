@@ -483,3 +483,27 @@ test('a buyer countering above the seller offer must confirm, and changing the a
 
     expect($counter->fresh()->offer_status)->toBe(Message::OFFER_COUNTERED);
 });
+
+test('sending a message refreshes the inbox sidebar', function () {
+    [$seller, $buyer, $conversation] = negotiation();
+
+    Livewire::actingAs($buyer)->test('messages.conversation', ['conversation' => $conversation])
+        ->set('body', 'Ultimo messaggio')
+        ->call('send')
+        ->assertDispatched('conversation-updated');
+
+    Livewire::actingAs($buyer)->test('messages.inbox', ['activeId' => $conversation->id])
+        ->assertSee('Ultimo messaggio')
+        ->assertSee('aria-current="page"', false);
+});
+
+test('the messages index uses the same two pane layout with an empty chat pane', function () {
+    [$seller, $buyer, $conversation] = negotiation();
+    $conversation->messages()->create(['sender_id' => $buyer->id, 'body' => 'Ciao!']);
+
+    $this->actingAs($seller)->get(route('messages.index'))
+        ->assertOk()
+        ->assertSee('chat-shell', false)
+        ->assertSee(__('ui.selectConversation'))
+        ->assertSee(route('messages.show', $conversation), false);
+});

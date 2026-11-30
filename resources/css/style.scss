@@ -448,13 +448,13 @@ footer {
   }
 
   &.is-accepted {
-    border-color: var(--bs-success-border-subtle) !important;
-    background-color: var(--bs-success-bg-subtle);
+    border-color: var(--bs-secondary-border-subtle) !important;
+    background-color: var(--bs-secondary-bg-subtle);
   }
 }
 
 .deal-banner {
-  background-color: var(--bs-success-bg-subtle);
+  background-color: var(--bs-secondary-bg-subtle);
 }
 
 .chat-input {
