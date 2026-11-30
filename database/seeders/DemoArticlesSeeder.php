@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Likelihood;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\User;
@@ -10,11 +11,11 @@ use Illuminate\Support\Facades\Storage;
 
 class DemoArticlesSeeder extends Seeder
 {
-    protected const OK = 'text-secondary fa-solid fa-circle-check';
+    protected const OK = Likelihood::VeryUnlikely;
 
-    protected const WARN = 'text-warning fa-solid fa-circle-exclamation';
+    protected const WARN = Likelihood::Possible;
 
-    protected const DANGER = 'text-danger fa-solid fa-circle-minus';
+    protected const DANGER = Likelihood::VeryLikely;
 
     protected array $articles = [
         [

@@ -2,7 +2,7 @@
     @forelse($image->labels ?? [] as $label)
         <span class="badge rounded-pill bg-dark">#{{ $label }}</span>
     @empty
-        <span class="badge rounded-pill text-bg-light">Nessuna etichetta</span>
+        <span class="badge rounded-pill text-bg-light">{{ __('ui.noLabels') }}</span>
     @endforelse
 </div>
 
@@ -11,33 +11,32 @@
 @if($image->adult)
     <div class="row row-cols-3 row-cols-sm-5 g-3 justify-content-center text-center">
         <div class="col d-flex flex-column align-items-center gap-1">
-            <i class="{{ $image->adult }} fs-5"></i>
-            <p class="small text-uppercase mb-0">Adult</p>
+            <i class="{{ $image->adult->icon() }} fs-5"></i>
+            <p class="small text-uppercase mb-0">{{ __('ui.safeSearchAdult') }}</p>
         </div>
 
         <div class="col d-flex flex-column align-items-center gap-1">
-            <i class="{{ $image->violence }} fs-5"></i>
-            <p class="small text-uppercase mb-0">Violence</p>
+            <i class="{{ $image->violence->icon() }} fs-5"></i>
+            <p class="small text-uppercase mb-0">{{ __('ui.safeSearchViolence') }}</p>
         </div>
 
         <div class="col d-flex flex-column align-items-center gap-1">
-            <i class="{{ $image->spoof }} fs-5"></i>
-            <p class="small text-uppercase mb-0">Spoof</p>
+            <i class="{{ $image->spoof->icon() }} fs-5"></i>
+            <p class="small text-uppercase mb-0">{{ __('ui.safeSearchSpoof') }}</p>
         </div>
 
         <div class="col d-flex flex-column align-items-center gap-1">
-            <i class="{{ $image->racy }} fs-5"></i>
-            <p class="small text-uppercase mb-0">Racy</p>
+            <i class="{{ $image->racy->icon() }} fs-5"></i>
+            <p class="small text-uppercase mb-0">{{ __('ui.safeSearchRacy') }}</p>
         </div>
 
         <div class="col d-flex flex-column align-items-center gap-1">
-            <i class="{{ $image->medical }} fs-5"></i>
-            <p class="small text-uppercase mb-0">Medical</p>
+            <i class="{{ $image->medical->icon() }} fs-5"></i>
+            <p class="small text-uppercase mb-0">{{ __('ui.safeSearchMedical') }}</p>
         </div>
     </div>
 @else
     <p class="small fst-italic text-center mb-0">
-        Analisi non ancora disponibile — <a href="{{ request()->fullUrl() }}" class="link-secondary">ricarica la
-            pagina</a>
+        {{ __('ui.analysisNotReady') }} — <a href="{{ request()->fullUrl() }}" class="link-secondary">{{ __('ui.reloadPage') }}</a>
     </p>
 @endif

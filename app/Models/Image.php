@@ -2,8 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\Likelihood;
+use App\Jobs\AnalyzeImage;
+use App\Jobs\ResizeImage;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Storage;
 
 class Image extends Model
@@ -14,7 +18,20 @@ class Image extends Model
 
     protected $casts = [
         'labels' => 'array',
+        'adult' => Likelihood::class,
+        'spoof' => Likelihood::class,
+        'medical' => Likelihood::class,
+        'violence' => Likelihood::class,
+        'racy' => Likelihood::class,
     ];
+
+    public function process(): void
+    {
+        Bus::chain([
+            new AnalyzeImage($this->id),
+            new ResizeImage($this->path, 400, 300),
+        ])->dispatch();
+    }
 
     public function article(): BelongsTo
     {

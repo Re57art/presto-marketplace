@@ -30,6 +30,7 @@ return [
 
     'google_vision' => [
         'credentials' => env('GOOGLE_VISION_CREDENTIALS') ?: base_path('google_credential.json'),
+        'per_minute' => (int) env('GOOGLE_VISION_PER_MINUTE', 4),
     ],
 
     'slack' => [
