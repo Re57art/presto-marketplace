@@ -1,25 +1,25 @@
 @props(['acceptAction', 'rejectAction', 'token' => null])
 
-<div class="d-flex justify-content-center justify-content-lg-start gap-3 mt-4">
-    <form action="{{ $rejectAction }}" method="POST">
+<div class="d-grid gap-2">
+    <form action="{{ $acceptAction }}" method="POST" class="d-grid">
         @csrf
         @method('PATCH')
         @if($token)
             <input type="hidden" name="token" value="{{ $token }}">
         @endif
-        <button class="btn btn-primary px-4">
-            <i class="fa-solid fa-xmark me-2"></i>{{ __('ui.reject') }}
+        <button class="btn btn-lg btn-secondary">
+            <i class="fa-solid fa-check me-2" aria-hidden="true"></i>{{ __('ui.accept') }}
         </button>
     </form>
 
-    <form action="{{ $acceptAction }}" method="POST">
+    <form action="{{ $rejectAction }}" method="POST" class="d-grid">
         @csrf
         @method('PATCH')
         @if($token)
             <input type="hidden" name="token" value="{{ $token }}">
         @endif
-        <button class="btn btn-secondary px-4">
-            <i class="fa-solid fa-check me-2"></i>{{ __('ui.accept')}}
+        <button class="btn btn-outline-danger">
+            <i class="fa-solid fa-xmark me-2" aria-hidden="true"></i>{{ __('ui.reject') }}
         </button>
     </form>
 </div>

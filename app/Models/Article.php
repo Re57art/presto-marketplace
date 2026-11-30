@@ -41,6 +41,11 @@ class Article extends Model
         return $articles + $revisions;
     }
 
+    public function reviewLogs(): HasMany
+    {
+        return $this->hasMany(ReviewLog::class)->latest('id');
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
@@ -113,5 +118,10 @@ class Article extends Model
     {
         return $this->belongsToMany(User::class, 'article_user')
             ->withTimestamps();
+    }
+
+    public function conversations(): HasMany
+    {
+        return $this->hasMany(Conversation::class);
     }
 }

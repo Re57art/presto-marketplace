@@ -101,12 +101,15 @@ test('a revisor can accept and reject an article', function (string $route, bool
         ->from(route('revisor.index'))
         ->patch(route($route, $article))
         ->assertRedirect(route('revisor.index'))
-        ->assertSessionHas('message', __($key, ['title' => $article->title]));
+        ->assertSessionMissing('message');
 
     expect($article->fresh()->is_accepted)->toBe($expected);
+
+    $this->actingAs($this->revisor)->get(route('revisor.index'))
+        ->assertSee(__($key, ['title' => $article->title]), false);
 })->with([
-    'accept' => ['revisor.accept', true, 'ui.articleAccepted'],
-    'reject' => ['revisor.reject', false, 'ui.articleRejected'],
+    'accept' => ['revisor.accept', true, 'ui.lastAccepted'],
+    'reject' => ['revisor.reject', false, 'ui.lastRejected'],
 ]);
 
 test('with restrictions on a revisor cannot accept or reject their own article', function (string $route, string $key) {
@@ -128,7 +131,7 @@ test('with restrictions off a revisor can accept or reject their own article', f
     config()->set('app.revisor_restrictions', false);
     $article = Article::factory()->create(['user_id' => $this->revisor->id]);
 
-    $this->actingAs($this->revisor)->patch(route($route, $article))->assertSessionHas('message');
+    $this->actingAs($this->revisor)->patch(route($route, $article))->assertRedirect(route('revisor.index'))->assertSessionMissing('error');
 
     expect($article->fresh()->is_accepted)->toBe($expected);
 })->with([

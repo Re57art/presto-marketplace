@@ -6,6 +6,7 @@ use App\Http\Requests\becomeMailRequest;
 use App\Mail\BecomeRevisor;
 use App\Models\Article;
 use App\Models\ArticleRevision;
+use App\Models\ReviewLog;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,12 +15,13 @@ use Illuminate\Support\Facades\RateLimiter;
 
 class RevisorController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $article_to_check = Article::whereNull('is_accepted')
-            ->when($this->restrictionsEnabled(), fn ($query) => $query->where('user_id', '!=', auth()->id()))
-            ->oldest('id')
-            ->first();
+        $pending = Article::whereNull('is_accepted')
+            ->when($this->restrictionsEnabled(), fn ($query) => $query->where('user_id', '!=', auth()->id()));
+
+        $article_to_check = ($request->integer('articolo') ? (clone $pending)->find($request->integer('articolo')) : null)
+            ?? $pending->oldest('id')->first();
 
         /* Prima si smaltiscono i nuovi annunci, poi le modifiche a quelli già online. */
         $revision_to_check = $article_to_check
@@ -41,7 +43,9 @@ class RevisorController extends Controller
             fn ($article) => $article->where('user_id', '!=', auth()->id()),
         ))->count();
 
-        return view('revisor.index', compact('article_to_check', 'revision_to_check', 'pendingArticles', 'pendingRevisions'));
+        $undoable = ReviewLog::undoableFor(auth()->user())?->load('article');
+
+        return view('revisor.index', compact('article_to_check', 'revision_to_check', 'pendingArticles', 'pendingRevisions', 'undoable'));
     }
 
     public function accept(Article $article)
@@ -50,9 +54,14 @@ class RevisorController extends Controller
             return redirect()->back()->with('error', __('ui.cannotAcceptOwn', ['title' => $article->title]));
         }
 
-        $article->setAccepted(true);
+        if ($article->is_accepted !== null) {
+            return redirect()->back()->with('error', __('ui.alreadyReviewed'));
+        }
 
-        return redirect()->back()->with('message', __('ui.articleAccepted', ['title' => $article->title]));
+        $article->setAccepted(true);
+        ReviewLog::record($article, ReviewLog::ACCEPTED, auth()->user());
+
+        return redirect()->route('revisor.index');
     }
 
     public function reject(Article $article)
@@ -61,9 +70,14 @@ class RevisorController extends Controller
             return redirect()->back()->with('error', __('ui.cannotRejectOwn', ['title' => $article->title]));
         }
 
-        $article->setAccepted(false);
+        if ($article->is_accepted !== null) {
+            return redirect()->back()->with('error', __('ui.alreadyReviewed'));
+        }
 
-        return redirect()->back()->with('message', __('ui.articleRejected', ['title' => $article->title]));
+        $article->setAccepted(false);
+        ReviewLog::record($article, ReviewLog::REJECTED, auth()->user());
+
+        return redirect()->route('revisor.index');
     }
 
     public function acceptRevision(Request $request, ArticleRevision $revision)
@@ -77,8 +91,10 @@ class RevisorController extends Controller
         }
 
         $title = $revision->article->title;
+        $article = $revision->article;
 
         $revision->approve();
+        ReviewLog::record($article, ReviewLog::REVISION_ACCEPTED, auth()->user());
 
         return redirect()->back()->with('message', __('ui.revisionAccepted', ['title' => $title]));
     }
@@ -94,10 +110,27 @@ class RevisorController extends Controller
         }
 
         $title = $revision->article->title;
+        $article = $revision->article;
 
         $revision->reject();
+        ReviewLog::record($article, ReviewLog::REVISION_REJECTED, auth()->user());
 
         return redirect()->back()->with('message', __('ui.revisionRejected', ['title' => $title]));
+    }
+
+    public function undo()
+    {
+        $log = ReviewLog::undoableFor(auth()->user());
+
+        if (! $log) {
+            return redirect()->route('revisor.index')->with('error', __('ui.nothingToUndo'));
+        }
+
+        $log->article->setAccepted(null);
+        ReviewLog::record($log->article, ReviewLog::UNDONE, auth()->user(), ['undid' => $log->action]);
+
+        return redirect()->route('revisor.index', ['articolo' => $log->article_id])
+            ->with('message', __('ui.decisionUndone', ['title' => $log->article->title]));
     }
 
     private function restrictionsEnabled(): bool

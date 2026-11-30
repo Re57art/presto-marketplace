@@ -1,67 +1,82 @@
-<x-layouts.app>
-    <div class="container">
-        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 my-5">
+<x-layouts.app :title="__('ui.revisorDashboard')">
+    <div class="container my-4 my-lg-5">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
             <h1 class="mb-0">{{ __('ui.revisorDashboard') }}</h1>
-            <ul class="list-inline mb-0" aria-label="{{ __('ui.reviewQueue') }}">
+            <ul class="list-inline text-body-secondary mb-0" aria-label="{{ __('ui.reviewQueue') }}">
                 <li class="list-inline-item">
-                    <strong>{{ $pendingArticles }}</strong>
+                    <strong class="text-body">{{ $pendingArticles }}</strong>
                     {{ trans_choice('ui.queueNewListings', $pendingArticles) }}
                 </li>
                 <li class="list-inline-item ms-3">
-                    <strong>{{ $pendingRevisions }}</strong>
+                    <strong class="text-body">{{ $pendingRevisions }}</strong>
                     {{ trans_choice('ui.queueEdits', $pendingRevisions) }}
                 </li>
             </ul>
         </div>
 
-        @if($article_to_check)
-            <x-ui.alerts/>
 
-            <div class="my-5 p-4 p-md-5 card-login rounded-5">
-
-
-                <div class="row g-4 g-lg-5 justify-content-center">
-                    <div class="col-12 col-lg-6">
-                        <x-revisor.image-review :images="$article_to_check->images" :title="$article_to_check->title"/>
-                    </div>
-
-                    <div class="col-12 col-lg-6">
-                        <p class="text-start mb-4">
-                            {{ __('ui.publishedBy') }} <span class="fw-bolder">{{ $article_to_check->user->name }}</span>
-                        </p>
-                        <x-article.details :article="$article_to_check"/>
-                        <x-revisor.accept-reject
-                                :accept-action="route('revisor.accept', $article_to_check)"
-                                :reject-action="route('revisor.reject', $article_to_check)"/>
-                    </div>
-                </div>
+        @if($undoable)
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border rounded-3 px-3 py-2 mb-4">
+                <p class="small mb-0">
+                    {{ __($undoable->action === \App\Models\ReviewLog::ACCEPTED ? 'ui.lastAccepted' : 'ui.lastRejected', ['title' => $undoable->article->title]) }}
+                </p>
+                <form action="{{ route('revisor.undo') }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <button class="btn btn-sm btn-outline-secondary">
+                        <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>{{ __('ui.undo') }}
+                    </button>
+                </form>
             </div>
-        @elseif($revision_to_check)
-            <x-ui.alerts/>
+        @endif
 
-            <div class="my-5 p-4 p-md-5 card-login rounded-5">
+        @php
+            $item = $article_to_check ?? $revision_to_check;
+            $isRevision = ! $article_to_check && $revision_to_check;
+        @endphp
 
-                <div class="alert alert-warning rounded-3" role="alert">
-                    <i class="fa-solid fa-pen-to-square me-2"></i>
-                    {{ __('ui.revisionNotice') }}
+        @if($item)
+            <div class="row g-4 g-xl-5">
+                <div class="col-12 col-lg-7">
+                    <x-revisor.image-review
+                            :images="$isRevision ? $revision_to_check->proposedImages() : $article_to_check->images"
+                            :title="$item->title"/>
                 </div>
 
-                <div class="row g-4 g-lg-5 justify-content-center">
-                    <div class="col-12 col-lg-6">
-                        <x-revisor.image-review
-                                :images="$revision_to_check->proposedImages()"
-                                :title="$revision_to_check->title"/>
-                    </div>
+                <div class="col-12 col-lg-5">
+                    <div class="card-login rounded-3 p-4">
+                        @if($isRevision)
+                            <p class="small fw-semibold text-body-secondary mb-1">{{ __('ui.editToReview') }}</p>
+                            <p class="small text-body-secondary mb-3">{{ __('ui.revisionNotice') }}</p>
+                        @else
+                            <p class="small fw-semibold text-body-secondary mb-3">{{ __('ui.newListingToReview') }}</p>
+                        @endif
 
-                    <div class="col-12 col-lg-6">
-                        <p class="text-start mb-4">
-                            {{ __('ui.editedBy') }} <span class="fw-bolder">{{ $revision_to_check->article->user->name }}</span>
-                        </p>
-                        <x-article.details :article="$revision_to_check"/>
-                        <x-revisor.accept-reject
-                                :accept-action="route('revisor.acceptRevision', $revision_to_check)"
-                                :reject-action="route('revisor.rejectRevision', $revision_to_check)"
-                                :token="$revision_to_check->token"/>
+                        <x-article.details :article="$item"/>
+
+                        <hr class="my-4">
+
+                        @php $seller = $isRevision ? $revision_to_check->article->user : $article_to_check->user; @endphp
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <span class="avatar rounded-circle bg-secondary-subtle text-secondary-emphasis fw-bold d-flex align-items-center justify-content-center flex-shrink-0" aria-hidden="true">
+                                {{ mb_strtoupper(mb_substr($seller->name, 0, 1)) }}
+                            </span>
+                            <div class="min-w-0">
+                                <p class="small text-body-secondary mb-0">{{ $isRevision ? __('ui.editedBy') : __('ui.publishedBy') }}</p>
+                                <p class="fw-semibold mb-0 text-truncate">{{ $seller->name }}</p>
+                            </div>
+                        </div>
+
+                        @if($isRevision)
+                            <x-revisor.accept-reject
+                                    :accept-action="route('revisor.acceptRevision', $revision_to_check)"
+                                    :reject-action="route('revisor.rejectRevision', $revision_to_check)"
+                                    :token="$revision_to_check->token"/>
+                        @else
+                            <x-revisor.accept-reject
+                                    :accept-action="route('revisor.accept', $article_to_check)"
+                                    :reject-action="route('revisor.reject', $article_to_check)"/>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -69,5 +84,4 @@
             <x-ui.empty-state icon="fa-check-double">{{ __('ui.noArticlesToReview') }}</x-ui.empty-state>
         @endif
     </div>
-
 </x-layouts.app>
