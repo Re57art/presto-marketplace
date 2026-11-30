@@ -276,4 +276,5 @@ return [
     'openNavMenu' => 'Open navigation menu',
     'openUserMenu' => 'Open user menu',
     'account' => 'Account',
+    'explore' => 'Explore',
 ];

@@ -260,16 +260,6 @@ footer {
 
 }
 
-/* CAROSELLO */
-
-.hero-carousel {
-  max-width: 400px;
-}
-
-.hero-carousel-img {
-  aspect-ratio: 4 / 3;
-}
-
 .revisor-card {
   background: var(--reflectivewhite);
 }
@@ -333,4 +323,81 @@ footer {
   .contact-close-button:hover {
     background-color: var(--orange) !important;
   }
+}
+
+/* CARTELLINO PREZZO */
+
+.price-tag-wrap {
+  left: 0.75rem;
+  bottom: -1rem;
+  filter: drop-shadow(0 2px 2px rgba(86, 81, 75, 0.25));
+}
+
+.price-tag {
+  padding: 0.3rem 0.9rem 0.3rem 1.5rem;
+  background-color: var(--reflectivewhite);
+  font-family: $headings-font-family;
+  clip-path: polygon(0.85rem 0, 100% 0, 100% 100%, 0.85rem 100%, 0 50%);
+  transform: rotate(-4deg);
+  transform-origin: 0.6rem 50%;
+  transition: transform 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background-color: var(--lightbeige);
+    transform: translateY(-50%);
+  }
+}
+
+.article-card:hover .price-tag,
+.article-card:focus-within .price-tag {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .price-tag,
+  .article-card {
+    transition: none;
+  }
+
+  .article-card:hover {
+    transform: none;
+  }
+}
+
+/* DIMENSIONI FISSE */
+
+.navbar-logo {
+  height: 30px;
+}
+
+.avatar {
+  width: 55px;
+  height: 55px;
+}
+
+.how-img {
+  height: 170px;
+}
+
+.how-img-lg {
+  max-height: 300px;
+}
+
+.hero-img {
+  max-width: min(100%, 34rem);
+}
+
+.border-dashed {
+  border-style: dashed !important;
+}
+
+.empty-state-fixed {
+  width: 280px;
 }

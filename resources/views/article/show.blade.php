@@ -1,35 +1,22 @@
-<x-layouts.app>
+<x-layouts.app :title="$article->title">
 
     <div class="container my-5">
 
-        <div class="row g-5 align-items-stretch">
+        <div class="row g-4 g-lg-5">
 
-            {{-- Card principale --}}
-            <div class="col-12 col-md-8 d-flex">
-
-                <div class="p-4 p-md-5 card-login rounded-5 w-100 h-100">
-
-
-                    <div class="row g-5 mt-1">
-
-                        <div
-                                class="col-12 col-md-6 d-flex flex-column justify-content-center align-items-start align-items-md-center"
-                        >
-                            <x-article.carousel :article="$article"/>
-                        </div>
-
-                        <div class="col-12 col-md-6">
-                            <x-article.details :article="$article" :show-meta="false"/>
-                        </div>
-
-                    </div>
-
+            <div class="col-12 col-lg-7">
+                <div class="position-relative">
+                    <x-article.carousel :article="$article"/>
+                    <span class="price-tag-wrap position-absolute z-2">
+                        <span class="price-tag position-relative d-inline-block text-primary fs-3 lh-sm text-nowrap">{{ number_format($article->price, 2, ',', '.') }} €</span>
+                    </span>
                 </div>
-
             </div>
 
-            {{-- Card laterale --}}
-            <div class="col-12 col-md-4 d-flex">
+            <div class="col-12 col-lg-5 d-flex flex-column gap-4">
+                <div class="pt-3 pt-lg-0">
+                    <x-article.details :article="$article" :show-meta="false" :show-price="false"/>
+                </div>
                 <x-article.aside :article="$article"/>
             </div>
 

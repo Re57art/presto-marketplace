@@ -1,32 +1,23 @@
 <section class="container py-4 my-5">
-    <div class="row align-items-center">
-
-        <div class="col-12 col-lg-3 mb-4 mb-lg-0 pe-lg-3 ">
-            <div class="row">
-                <div class="col-8 col-lg-12 d-flex flex-column justify-content-end">
-                    <h3>{{ __('ui.latestArticles') }}</h3>
-                    <p class="mb-0 mb-lg-3">{{ __('ui.browseLatestArticles') }}</p>
-                </div>
-                <div class="col-4 col-lg-12 d-flex justify-content-end align-items-end d-lg-block">
-                    <span>
-                    <a href="{{ route('article.index') }}"
-                       class="btn btn-sm btn-outline-secondary">{{ __('ui.viewAll') }}</a>
-                    </span>
-                </div>
-            </div>
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="mb-1">{{ __('ui.latestArticles') }}</h2>
+            <p class="mb-0">{{ __('ui.browseLatestArticles') }}</p>
         </div>
-
-        {{-- "overflow-auto" permette lo scroll orizzontale degli annunci --}}
-        <div class="col-12 col-lg-9 py-3 overflow-auto">
-            <div class="d-flex gap-4">
-                @forelse($articles as $article)
-                    <x-article.card :article="$article"/>
-                @empty
-                    <div>
-                        <x-ui.empty-state fixed>{{ __('ui.noArticlesYet') }}</x-ui.empty-state>
-                    </div>
-                @endforelse
-            </div>
-        </div>
+        <a href="{{ route('article.index') }}" class="btn btn-outline-secondary">{{ __('ui.viewAll') }}</a>
     </div>
+
+    @if($articles->isNotEmpty())
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+            @foreach($articles as $article)
+                <div class="col">
+                    <x-article.card :article="$article" fluid/>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <x-ui.empty-state icon="fa-box-open" :href="route('article.create')" :action="__('ui.createArticle')">
+            {{ __('ui.noArticlesYet') }}
+        </x-ui.empty-state>
+    @endif
 </section>

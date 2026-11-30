@@ -14,7 +14,7 @@
                 {{ __('ui.howItWorks') }} Presto.it?
             </h1>
 
-            <p class="text-muted mx-auto mb-0" style="max-width: 720px;">
+            <p class="text-muted mx-auto mb-0 col-lg-8">
                 {{ __('ui.howItWorksDetails') }}
             </p>
         </header>
@@ -29,9 +29,8 @@
 
                     <div class="col-12 col-lg-5 p-4 p-lg-5 text-center">
                         <img
-                            src="img/ComeFunziona/Carica.png"
-                            class="img-fluid"
-                            style="max-height: 300px; object-fit: contain;"
+                            src="{{ asset('img/ComeFunziona/Carica.png') }}"
+                            class="img-fluid object-fit-contain how-img-lg"
                         >
                     </div>
 
@@ -60,9 +59,8 @@
 
                     <div class="col-12 col-lg-5 order-lg-2 p-4 p-lg-5 text-center">
                         <img
-                            src="img/ComeFunziona/Contatta.png"
-                            class="img-fluid"
-                            style="max-height: 300px; object-fit: contain;"
+                            src="{{ asset('img/ComeFunziona/Contatta.png') }}"
+                            class="img-fluid object-fit-contain how-img-lg"
                         >
                     </div>
 
@@ -91,9 +89,8 @@
 
                     <div class="col-12 col-lg-5 p-4 p-lg-5 text-center">
                         <img
-                            src="img/ComeFunziona/spedisci.png"
-                            class="img-fluid"
-                            style="max-height: 300px; object-fit: contain;"
+                            src="{{ asset('img/ComeFunziona/spedisci.png') }}"
+                            class="img-fluid object-fit-contain how-img-lg"
                         >
                     </div>
 

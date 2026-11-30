@@ -7,7 +7,7 @@
         </div>
     @empty
         <div class="col-12">
-            <x-ui.empty-state>{{ $slot }}</x-ui.empty-state>
+            <x-ui.empty-state icon="fa-magnifying-glass" :href="route('article.index')" :action="__('ui.allArticles')">{{ $slot }}</x-ui.empty-state>
         </div>
     @endforelse
 </div>

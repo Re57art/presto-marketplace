@@ -1,4 +1,4 @@
-@props(['article', 'showMeta' => true])
+@props(['article', 'showMeta' => true, 'showPrice' => true])
 
     <div>
         <h1 class="">{{ $article->title }}</h1>
@@ -26,5 +26,7 @@
             </p>
         @endif
 
-        <p class="fw-bold text-primary fs-4 mt-3">{{ number_format($article->price, 2, ',', '.') }} €</p>
+        @if($showPrice)
+            <p class="fw-bold text-primary fs-4 mt-3">{{ number_format($article->price, 2, ',', '.') }} €</p>
+        @endif
     </div>

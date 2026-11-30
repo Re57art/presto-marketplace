@@ -2,8 +2,7 @@
     <div class="d-flex align-items-center gap-3 mb-4">
 
         <div
-            class="rounded-circle bg-body d-flex align-items-center justify-content-center flex-shrink-0"
-            style="width: 55px; height: 55px;"
+            class="rounded-circle bg-body d-flex align-items-center justify-content-center flex-shrink-0 avatar"
         >
             <i class="fa-solid fa-user fs-4"></i>
         </div>

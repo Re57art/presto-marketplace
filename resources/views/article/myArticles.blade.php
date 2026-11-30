@@ -23,7 +23,7 @@
                 </div>
             @empty
                 <div class="col-12">
-                    <x-ui.empty-state>{{ __('ui.noListingsYet') }}</x-ui.empty-state>
+                    <x-ui.empty-state icon="fa-tag" :href="route('article.create')" :action="__('ui.createArticle')">{{ __('ui.noListingsYet') }}</x-ui.empty-state>
                 </div>
             @endforelse
         </div>

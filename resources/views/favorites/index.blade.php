@@ -23,7 +23,7 @@
                 </div>
             @empty
                 <div class="col-12">
-                    <x-ui.empty-state>
+                    <x-ui.empty-state icon="fa-carrot" :href="route('article.index')" :action="__('ui.allArticles')">
                         {{ __('ui.noFavoriteListingsYet')}}
                     </x-ui.empty-state>
                 </div>

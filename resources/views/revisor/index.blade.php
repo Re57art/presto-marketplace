@@ -56,7 +56,7 @@
                 </div>
             </div>
         @else
-            <x-ui.empty-state>{{ __('ui.noArticlesToReview') }}</x-ui.empty-state>
+            <x-ui.empty-state icon="fa-check-double">{{ __('ui.noArticlesToReview') }}</x-ui.empty-state>
         @endif
     </div>
 
