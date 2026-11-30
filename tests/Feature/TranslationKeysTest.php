@@ -12,7 +12,8 @@ test('every ui translation key used in views and app code exists in all language
         preg_match_all("/(?:__|trans_choice|trans)\\(\\s*['\"]ui\\.([A-Za-z0-9_]+)['\"]/", file_get_contents((string) $file), $matches);
         $used = array_merge($used, $matches[1]);
     }
-    $used = array_unique($used);
+    // le chiavi che finiscono con "_" sono prefissi completati a runtime (es. ui.log_accepted)
+    $used = array_filter(array_unique($used), fn (string $key) => ! str_ends_with($key, '_'));
 
     foreach (['it', 'en', 'es'] as $locale) {
         $missing = array_diff($used, array_keys(require lang_path("{$locale}/ui.php")));

@@ -6,7 +6,7 @@
 
         {{-- Introduzione --}}
         <header class="text-center mb-5">
-            <p class="text-primary fw-semibold mb-2">
+            <p class="text-secondary fw-semibold mb-2">
                 {{ __('ui.howItWorksDescription') }}
             </p>
 

@@ -1,3 +1,6 @@
+@php
+    $toBeRevised = auth()->user()?->is_revisor ? \App\Models\Article::toBeRevisedCount() : 0;
+@endphp
 <nav class="navbar navbar-expand-lg bg-body sticky-top border-bottom {{ $showSearch ? 'search-attached' : '' }}">
     <div class="container">
 
@@ -11,19 +14,24 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <a class="navbar-brand" href="{{ route('homepage') }}">
-            <img src="{{ asset('img/Logo.svg') }}" alt="" class="d-inline-block align-text-center navbar-logo">
-            <span class="text-secondary">Presto</span><span class="text-primary">.it</span>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('homepage') }}">
+            <img src="{{ asset('img/logo.svg') }}" alt="" class="navbar-logo">
+            <span><span class="text-secondary">Presto</span><span class="text-primary">.it</span></span>
         </a>
 
         {{-- mobile menu utente (destra) --}}
-        <button class="navbar-toggler border-0 d-lg-none ms-auto"
+        <button class="navbar-toggler border-0 d-lg-none ms-auto position-relative"
                 type="button"
                 data-bs-toggle="offcanvas"
                 data-bs-target="#userOffcanvas"
                 aria-controls="userOffcanvas"
                 aria-label="{{ __('ui.openUserMenu') }}">
             <i class="fa-regular fa-user fs-5 text-body"></i>
+            @if($toBeRevised)
+                <span class="position-absolute top-0 start-100 translate-middle badge bg-danger review-count">
+                    {{ $toBeRevised }}<span class="visually-hidden"> {{ trans_choice('ui.pendingReviews', $toBeRevised) }}</span>
+                </span>
+            @endif
         </button>
 
         {{-- sinistra --}}
@@ -48,7 +56,7 @@
                 <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3">
 
                     @auth
-                        <x-navbar.menu-auth/>
+                        <x-navbar.menu-auth :to-be-revised="$toBeRevised"/>
                     @else
                         <x-navbar.menu-guest/>
                     @endauth

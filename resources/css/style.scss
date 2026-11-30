@@ -131,12 +131,8 @@
   box-shadow: none !important;
 }
 
-.image-uploader {
-  max-width: 28rem;
-}
-
 .image-drop-box {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   border: 2px dashed var(--stonegreen);
   background-color: var(--reflectivewhite);
   color: var(--greymasala);
@@ -251,63 +247,34 @@ footer {
   transform: scale(0.9);
 }
 
-.favorites--inactive {
-  border-radius: 50%;
-  i {
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--orange);
-  }
+.favorite-icon {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--orange);
+  transition: color .15s ease;
 }
 
-
-.favorites--active {
-  border-radius: 50%;
-  i {
-    color: var(--orange);
-    -webkit-text-stroke: 0.5px var(--orange);
-  }
+.is-favorite .favorite-icon {
+  color: var(--orange);
+  -webkit-text-stroke: .5px var(--orange);
 }
 
-
-.favorite-button-aside--active,
-.favorite-button-aside--active:hover,
-.favorite-button-aside--active:focus {
-  background-color: var(--bs-secondary-bg-subtle) !important;
-  color: var(--bs-secondary-text-emphasis) !important;
-  border: 1px solid var(--bs-secondary-border-subtle) !important;
+.favorite-button-aside,
+.favorite-button-aside:hover,
+.favorite-button-aside:focus {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  border: 1px solid var(--bs-border-color);
 }
 
-.favorite-button-aside--inactive,
-.favorite-button-aside--inactive:hover,
-.favorite-button-aside--inactive:focus {
-  background-color: var(--bs-body-bg) !important;
-  color: var(--bs-body-color) !important;
-  border: 1px solid var(--bs-border-color) !important;
-}
-
-// CONTACT SELLER
-
-.contact-seller-content {
-  background-color: var(--lightbeige) !important;
-  border-radius: 1rem;
-}
-
-.contact-close-button {
-  background-color: rgb(0, 149, 255) !important;
-  border-radius: 50%;
-  width: 1.5rem;
-  height: 1.5rem;
-  filter: invert(1) brightness(0.8) contrast(1.2);
-
-  .contact-close-button:hover {
-    background-color: var(--orange) !important;
-  }
+.favorite-button-aside:hover .favorite-icon {
+  color: var(--orange);
 }
 
 /* DIMENSIONI FISSE */
 
 .navbar-logo {
-  height: 30px;
+  height: 1.9rem;
+  margin-top: -.2rem;
 }
 
 .avatar {
@@ -389,4 +356,108 @@ footer {
 .article-aside a:hover,
 .article-card a.text-body-secondary:hover {
   text-decoration: underline !important;
+}
+
+.review-count {
+  font-size: .65rem;
+  min-width: 1.25rem;
+}
+
+/* MESSAGGI */
+
+.message-thumb {
+  width: 4.5rem;
+}
+
+.message-thumb-sm {
+  width: 3rem;
+}
+
+.avatar-sm {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.chat-shell {
+  height: min(78vh, 52rem);
+  min-height: 32rem;
+}
+
+@include media-breakpoint-down(lg) {
+  .chat-shell {
+    height: calc(100dvh - 8rem);
+    min-height: 26rem;
+  }
+}
+
+.conversation-item:hover,
+.conversation-item.is-active {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.conversation-item.is-active {
+  box-shadow: inset 3px 0 0 var(--bs-secondary);
+}
+
+.chat-listing {
+  max-width: 45%;
+}
+
+.chat-thread {
+  min-height: 0;
+}
+
+.message-body {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.chat-bubble {
+  max-width: min(34rem, 80%);
+  border-radius: 1rem;
+
+  &.is-mine {
+    background-color: var(--bs-secondary);
+    color: var(--bs-white);
+    border-bottom-right-radius: .3rem;
+  }
+
+  &.is-theirs {
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-bottom-left-radius: .3rem;
+  }
+
+  &.is-grouped.is-mine {
+    border-bottom-right-radius: 1rem;
+    border-top-right-radius: .3rem;
+  }
+
+  &.is-grouped.is-theirs {
+    border-bottom-left-radius: 1rem;
+    border-top-left-radius: .3rem;
+  }
+}
+
+.offer-card {
+  width: min(22rem, 85vw);
+  background-color: var(--bs-body-bg);
+
+  &.is-pending {
+    border-color: var(--bs-secondary) !important;
+  }
+
+  &.is-accepted {
+    border-color: var(--bs-success-border-subtle) !important;
+    background-color: var(--bs-success-bg-subtle);
+  }
+}
+
+.deal-banner {
+  background-color: var(--bs-success-bg-subtle);
+}
+
+.chat-input {
+  resize: none;
+  max-height: 10rem;
 }

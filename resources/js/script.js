@@ -1,3 +1,5 @@
+import { Toast } from 'bootstrap';
+
 document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.querySelector('nav.navbar');
     const sentinel = document.getElementById('search-sentinel');
@@ -24,17 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-function simulaInvioContatta(articleId) {
-    document.getElementById('contactSellerForm-' + articleId).classList.add('d-none');
-    document.getElementById('contactSellerSuccess-' + articleId).classList.remove('d-none');
-
-    var modalEl = document.getElementById('contactSellerModal-' + articleId);
-    setTimeout(function () {
-        bootstrap.Modal.getInstance(modalEl).hide();
-    }, 2000);
-
-    modalEl.addEventListener('hidden.bs.modal', function () {
-        document.getElementById('contactSellerForm-' + articleId).classList.remove('d-none');
-        document.getElementById('contactSellerSuccess-' + articleId).classList.add('d-none');
-    }, {once: true});
-}
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.toast[data-autoshow]').forEach((el) => Toast.getOrCreateInstance(el, { delay: 5000 }).show());
+});

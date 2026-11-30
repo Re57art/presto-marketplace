@@ -60,40 +60,23 @@ new class extends Component
 
 ?>
 
-<div class=" {{ $variant === 'aside' ? 'd-grid' : '' }}">
+<div class="{{ $variant === 'aside' ? 'd-grid' : '' }}">
     @if ($variant === 'aside')
-
         <button
             type="button"
             wire:click="toggleFavorite"
-            class="btn btn-lg favorite-button-aside
-                {{ $isFavorite ? 'favorite-button-aside--active' : 'favorite-button-aside--inactive' }}"
-            aria-label="{{ $isFavorite 
-                        ? __('ui.removeFromFavorites') 
-                        : __('ui.addToFavorites') }}">
-            
-            <i class="fa-solid fa-carrot me-2"></i>
-
-            {{ $isFavorite
-                ? __('ui.removeFromFavorites')
-                : __('ui.addToFavorites') }} 
-
+            class="btn btn-lg favorite-button-aside {{ $isFavorite ? 'is-favorite' : '' }}"
+            aria-pressed="{{ $isFavorite ? 'true' : 'false' }}">
+            <i class="fa-solid fa-carrot favorite-icon me-2" aria-hidden="true"></i>{{ $isFavorite ? __('ui.removeFromFavorites') : __('ui.addToFavorites') }}
         </button>
-
     @else
-
         <button
             type="button"
             wire:click="toggleFavorite"
-            class="btn favorite-button bg-white fs-6 rounded-circle
-                {{ $isFavorite ? 'favorites--active' : 'favorites--inactive' }}
-                position-absolute top-0 end-0 m-2 z-3 p-1 border-0 shadow-sm"
+            class="btn favorite-button bg-white fs-6 rounded-circle position-absolute top-0 end-0 m-2 z-3 p-1 border-0 shadow-sm {{ $isFavorite ? 'is-favorite' : '' }}"
+            aria-pressed="{{ $isFavorite ? 'true' : 'false' }}"
             aria-label="{{ $isFavorite ? __('ui.removeFromFavorites') : __('ui.addToFavorites') }}">
-
-            <i class="fa-solid fa-carrot"></i>
-
+            <i class="fa-solid fa-carrot favorite-icon" aria-hidden="true"></i>
         </button>
-
     @endif
 </div>
-

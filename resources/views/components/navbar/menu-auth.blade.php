@@ -1,15 +1,7 @@
-@php
-    use App\Models\Article;
-    $toBeRevised = auth()->user()->is_revisor ? Article::toBeRevisedCount() : 0;
-@endphp
+@props(['toBeRevised' => 0])
+@php $unreadMessages = auth()->user()->unreadMessagesCount(); @endphp
 {{-- desktop --}}
 <ul class="navbar-nav d-none d-lg-flex align-items-lg-center">
-
-    <li class="nav-item">
-        <a class="nav-link text-nowrap" href="{{ route('howItWorks') }}">
-            {{ __('ui.howItWorks')}}
-        </a>
-    </li>
 
     <li class="nav-item">
         <a class="nav-link text-nowrap" href="{{ route('article.create') }}">
@@ -24,13 +16,11 @@
                 aria-expanded="false">
             <i class="fa-regular fa-user me-1"></i>
             {{ __('ui.profile')}} {{ auth()->user()->name }}
-            {{--
-                        @if(\App\Models\Article::toBeRevisedCount() > 0)
-                            <span class="position-absolute top-0 start-100 badge translate-middle bg-danger text-white">
-
-                            </span>
-                        @endif
-            --}}
+            @if($toBeRevised)
+                <span class="position-absolute top-0 start-100 translate-middle badge bg-danger review-count">
+                    {{ $toBeRevised }}<span class="visually-hidden"> {{ trans_choice('ui.pendingReviews', $toBeRevised) }}</span>
+                </span>
+            @endif
 
         </button>
         <ul class="dropdown-menu dropdown-menu-end">
@@ -40,8 +30,11 @@
                 </a>
             </li>
             <li>
-                <a class="dropdown-item dropdown-style" href="#">
+                <a class="dropdown-item dropdown-style" href="{{ route('messages.index') }}">
                     <i class="fa-regular fa-comment-dots me-2"></i> {{ __('ui.messages') }}
+                    @if($unreadMessages)
+                        <span class="small badge bg-danger ms-1">{{ $unreadMessages }}<span class="visually-hidden"> {{ trans_choice('ui.unreadMessages', $unreadMessages) }}</span></span>
+                    @endif
                 </a>
             </li>
             <li>
@@ -105,8 +98,11 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('messages.index') }}">
                 <i class="fa-regular fa-comment-dots me-2"></i> {{ __('ui.messages') }}
+                @if($unreadMessages)
+                    <span class="small badge bg-danger ms-1">{{ $unreadMessages }}<span class="visually-hidden"> {{ trans_choice('ui.unreadMessages', $unreadMessages) }}</span></span>
+                @endif
             </a>
         </li>
     </ul>

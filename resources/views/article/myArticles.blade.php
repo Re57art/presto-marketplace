@@ -14,7 +14,6 @@
             </a>
         </div>
 
-        <x-ui.alerts/>
 
         <div class="row gx-3 gx-lg-4 gy-4 gy-lg-5">
             @forelse ($articles as $article)

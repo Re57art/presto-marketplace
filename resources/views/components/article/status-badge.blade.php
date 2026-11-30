@@ -10,5 +10,5 @@
 @endphp
 
 <span {{ $attributes->class(['small fw-semibold', $color]) }}>
-    <i class="fa-solid fa-circle fa-2xs me-1" aria-hidden="true"></i>{{ __($label) }}
+    {{ __($label) }}
 </span>
