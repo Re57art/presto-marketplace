@@ -29,6 +29,13 @@
                     <div class="alert alert-success" role="status">{{ $statusMessage }}</div>
                 @endif
 
+                @if(auth()->user()->isDemoAccount())
+                    <p class="small text-body-secondary border rounded-3 px-3 py-2">
+                        <i class="fa-solid fa-lock me-1" aria-hidden="true"></i>{{ __('ui.demoAccountLocked') }}
+                    </p>
+                @endif
+
+                <fieldset @disabled(auth()->user()->isDemoAccount())>
                 <section class="card-login rounded-5 p-4 p-md-5 mt-4" aria-labelledby="profile-heading">
                     <h2 id="profile-heading" class="h4 text-secondary">{{ __('ui.profileInformation') }}</h2>
                     <p class="text-body-secondary">{{ __('ui.profileInformationText') }}</p>
@@ -157,6 +164,7 @@
                         </form>
                     @endif
                 </section>
+                </fieldset>
             </div>
         </div>
     </div>

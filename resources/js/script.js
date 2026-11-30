@@ -29,3 +29,18 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.toast[data-autoshow]').forEach((el) => Toast.getOrCreateInstance(el, { delay: 5000 }).show());
 });
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-demo-login]');
+    if (!button) return;
+
+    const form = document.querySelector('form[action$="/login"]');
+    form.querySelector('input[name=email]').value = button.dataset.email;
+    form.querySelector('input[name=password]').value = button.dataset.password;
+
+    document.querySelectorAll('[data-demo-login]').forEach((other) => {
+        other.classList.toggle('is-active', other === button);
+        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+    });
+    form.querySelector('button[type=submit]').focus();
+});

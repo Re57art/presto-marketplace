@@ -4,40 +4,26 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class UsersSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::firstOrCreate(
-            ['email' => 'admin@presto.it'],
-            ['name' => 'Admin', 'password' => bcrypt('password')],
-        );
-        $admin->is_admin = true;
-        $admin->email_verified_at ??= now();
-        $admin->save();
+        foreach (config('demo.accounts') as $role => $account) {
+            $user = User::firstOrNew(['email' => $account['email']]);
 
-        $revisor1 = User::firstOrCreate(
-            ['email' => 'revisor1@presto.it'],
-            ['name' => 'Revisore Uno', 'password' => bcrypt('password')],
-        );
-        $revisor1->is_revisor = true;
-        $revisor1->email_verified_at ??= now();
-        $revisor1->save();
-
-        $revisor2 = User::firstOrCreate(
-            ['email' => 'revisor2@presto.it'],
-            ['name' => 'Revisore Due', 'password' => bcrypt('password')],
-        );
-        $revisor2->is_revisor = true;
-        $revisor2->email_verified_at ??= now();
-        $revisor2->save();
-
-        $demo = User::firstOrCreate(
-            ['email' => 'demo@presto.it'],
-            ['name' => 'Demo Venditore', 'password' => bcrypt('password')],
-        );
-        $demo->email_verified_at ??= now();
-        $demo->save();
+            $user->forceFill([
+                'name' => $account['name'],
+                // senza password nel .env l'account resta inaccessibile invece di avere una password nota
+                'password' => $account['password'] ?: Str::password(32),
+                'is_revisor' => $account['is_revisor'] ?? false,
+                'is_admin' => $account['is_admin'] ?? false,
+                'email_verified_at' => $user->email_verified_at ?? now(),
+                'two_factor_secret' => null,
+                'two_factor_recovery_codes' => null,
+                'two_factor_confirmed_at' => null,
+            ])->save();
+        }
     }
 }

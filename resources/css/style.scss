@@ -461,3 +461,29 @@ footer {
   resize: none;
   max-height: 10rem;
 }
+
+/* UTILITY */
+
+// Bootstrap non ha min-width: 0, serve per far funzionare text-truncate dentro i flex item
+.min-w-0 {
+  min-width: 0;
+}
+
+/* DEMO */
+
+.demo-card {
+  background-color: var(--bs-secondary-bg-subtle);
+}
+
+.demo-account {
+  transition: border-color .15s ease, background-color .15s ease;
+
+  &:hover,
+  &.is-active {
+    border-color: var(--bs-secondary) !important;
+  }
+
+  &.is-active {
+    box-shadow: inset 3px 0 0 var(--bs-secondary);
+  }
+}

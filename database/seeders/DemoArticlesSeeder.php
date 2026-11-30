@@ -166,6 +166,7 @@ class DemoArticlesSeeder extends Seeder
         ],
         [
             'title' => 'Lampada da tavolo di design',
+            'pending' => true,
             'category' => 'Casa e Giardino',
             'city' => 'Napoli',
             'price' => 45.99,
@@ -350,6 +351,7 @@ class DemoArticlesSeeder extends Seeder
         ],
         [
             'title' => 'Orologio analogico in acciaio',
+            'pending' => true,
             'category' => 'Accessori',
             'city' => 'Bari',
             'price' => 129.99,
@@ -370,6 +372,7 @@ class DemoArticlesSeeder extends Seeder
         ],
         [
             'title' => 'Occhiali da sole polarizzati',
+            'pending' => true,
             'category' => 'Accessori',
             'city' => 'Venezia',
             'price' => 89.99,
@@ -440,10 +443,7 @@ class DemoArticlesSeeder extends Seeder
             return;
         }
 
-        $user = User::firstOrCreate(
-            ['email' => 'demo@presto.it'],
-            ['name' => 'Demo Venditore', 'password' => bcrypt('password')],
-        );
+        $user = User::where('email', config('demo.accounts.seller.email'))->firstOrFail();
         $user->email_verified_at ??= now();
         $user->save();
 
@@ -453,7 +453,7 @@ class DemoArticlesSeeder extends Seeder
         Article::where('user_id', $user->id)->delete();
 
         mt_srand(42);
-        $revisors = User::whereIn('email', ['revisor1@presto.it', 'revisor2@presto.it'])->get()->values();
+        $revisors = User::whereIn('email', [config('demo.accounts.revisor1.email'), config('demo.accounts.revisor2.email')])->get()->values();
 
         foreach ($this->articles as $index => $data) {
             $article = Article::create([
@@ -468,7 +468,7 @@ class DemoArticlesSeeder extends Seeder
             ]);
 
             $this->attachImages($article, $data);
-            $this->seedHistory($article, $user, $revisors, $index, $data['rejected'] ?? false);
+            $this->seedHistory($article, $user, $revisors, $index, $data['rejected'] ?? false, $data['pending'] ?? false);
         }
 
         $this->command?->info('Creati '.count($this->articles).' articoli demo.');
@@ -477,9 +477,19 @@ class DemoArticlesSeeder extends Seeder
     /**
      * Storia di revisione credibile: invio, eventuale rifiuto e correzione, poi la decisione finale.
      */
-    protected function seedHistory(Article $article, User $seller, $revisors, int $index, bool $rejected = false): void
+    protected function seedHistory(Article $article, User $seller, $revisors, int $index, bool $rejected = false, bool $pending = false): void
     {
         $revisor = fn () => $revisors->isNotEmpty() ? $revisors[mt_rand(0, $revisors->count() - 1)] : null;
+
+        // gli ultimi annunci arrivati aspettano ancora un revisore
+        if ($pending) {
+            $at = now()->subHours(mt_rand(1, 20))->subMinutes(mt_rand(0, 59));
+            $article->forceFill(['created_at' => $at, 'updated_at' => $at, 'is_accepted' => null])->saveQuietly();
+            ReviewLog::record($article, ReviewLog::SUBMITTED, $seller, at: $at);
+            $article->searchable();
+
+            return;
+        }
 
         $at = now()->subDays(45 - $index)->setTime(mt_rand(8, 21), mt_rand(0, 59));
         $article->forceFill(['created_at' => $at])->saveQuietly();

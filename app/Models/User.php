@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 
 #[Fillable(['name', 'email', 'password'])]
@@ -39,6 +40,36 @@ class User extends Authenticatable implements MustVerifyEmail
     /*
         Aggiungere articoli tra i preferiti di un utente
     */
+
+    /**
+     * Il token in chiaro va solo nella mail; nel database ne resta l'hash, così chi legge il database non può costruire il link.
+     */
+    public function createRevisorRequestToken(): string
+    {
+        $token = Str::random(40);
+
+        $this->forceFill([
+            'revisor_requested_at' => now(),
+            'revisor_request_token' => hash('sha256', $token),
+        ])->save();
+
+        return $token;
+    }
+
+    public static function findByRevisorRequestToken(string $token): ?self
+    {
+        return static::where('revisor_request_token', hash('sha256', $token))->first();
+    }
+
+    public static function isDemoEmail(?string $email): bool
+    {
+        return $email !== null && collect(config('demo.accounts'))->pluck('email')->contains(mb_strtolower($email));
+    }
+
+    public function isDemoAccount(): bool
+    {
+        return config('demo.enabled') && static::isDemoEmail($this->email);
+    }
 
     public function sendEmailVerificationNotification(): void
     {
