@@ -104,13 +104,11 @@
                         </h2>
 
                         <p class="text-muted">
-                            Scegliete insieme la modalità più comoda: in caso di spedizione il venditore dovrà imballare l’articolo in modo sicuro per garantire la sua integrità e spedirlo all’indirizzo fornito dall’acquirente.
+                            {{ __('ui.shipOrMeetDetails_01') }}
                         </p>
 
                         <p class="text-muted mb-0">
-                            In alternativa, potete accordarvi per incontrarvi di
-                            persona in un luogo pubblico e completare lo scambio
-                            di persona.
+                            {{ __('ui.shipOrMeetDetails_02') }}
 
                         </p>
                     </div>

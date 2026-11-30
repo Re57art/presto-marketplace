@@ -35,12 +35,12 @@
                     <button class="carousel-control-prev p-5" type="button" data-bs-target="#heroCarousel"
                             data-bs-slide="prev">
                         <i class="fa-solid fa-circle-chevron-left fs-1" style="color: rgb(167, 184, 154);"></i>
-                        <span class="visually-hidden">Previous</span>
+                        <span class="visually-hidden">{{ __('ui.previous') }}</span>
                     </button>
                     <button class="carousel-control-next p-5" type="button" data-bs-target="#heroCarousel"
                             data-bs-slide="next">
                         <i class="fa-solid fa-circle-chevron-right fs-1" style="color: rgb(167, 184, 154);"></i>
-                        <span class="visually-hidden">Next</span>
+                        <span class="visually-hidden">{{ __('ui.next') }}</span>
                     </button>
                 </div>
             </div>

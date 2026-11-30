@@ -22,7 +22,7 @@
         <div class="modal-content rounded-4">
             <div class="modal-header border-0">
                 <h5 class="modal-title" id="delete-article-label-{{ $article->id }}">{{ __('ui.deleteTitle') }}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('ui.close') }}"></button>
             </div>
             <div class="modal-body">
                 {{ __('ui.deleteConfirm', ['title' => $article->title]) }}
@@ -32,7 +32,7 @@
                 <form action="{{ route('article.destroy', $article) }}" method="POST">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-primary">Elimina</button>
+                    <button type="submit" class="btn btn-primary">{{ __('ui.delete') }}</button>
                 </form>
             </div>
         </div>

@@ -1,7 +1,7 @@
 {{--paginator template--}}
 {{--per rimuovere le scritte extra "page 1 of 125" dobbiamo usare questo template per paginator - purtroppo non c'é un modo più semplice --}}
 @if ($paginator->hasPages())
-    <nav class="d-flex justify-content-center" aria-label="Navigazione pagine">
+    <nav class="d-flex justify-content-center" aria-label="{{ __('ui.pageNavigation') }}">
         <ul class="pagination justify-content-center mb-0">
 
             @if ($paginator->onFirstPage())

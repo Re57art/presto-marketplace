@@ -19,7 +19,7 @@
                 <div class="vr mx-2"></div>
 
                 <select name="category" class="form-select border-0 w-auto flex-shrink-0 search-btn"
-                        aria-label="Categorie">
+                        aria-label="{{ __('ui.categories') }}">
                     <x-navbar.category-options :categories="$categories"/>
                 </select>
 
@@ -60,7 +60,7 @@
                         <div class="search-pill search-pill-half d-flex align-items-center border rounded-5 px-3 py-2">
                             <i class="fa-solid fa-list-ul me-2 flex-shrink-0"></i>
                             <select name="category" class="form-select border-0 bg-transparent py-0 ps-0 text-truncate"
-                                    aria-label="Categorie">
+                                    aria-label="{{ __('ui.categories') }}">
                                 <x-navbar.category-options :categories="$categories"/>
                             </select>
                         </div>

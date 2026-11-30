@@ -69,8 +69,8 @@ new class extends Component
             class="btn favorite-button-aside rounded-pill fw-semibold
                 {{ $isFavorite ? 'favorite-button-aside--active' : 'favorite-button-aside--inactive' }}"
             aria-label="{{ $isFavorite 
-                        ? 'favorite-button-aside--active' 
-                        : 'favorite-button-aside--inactive' }}">
+                        ? __('ui.removeFromFavorites') 
+                        : __('ui.addToFavorites') }}">
             
             <i class="fa-solid fa-carrot me-2"></i>
 
@@ -88,7 +88,7 @@ new class extends Component
             class="btn favorite-button bg-white fs-6 rounded-circle
                 {{ $isFavorite ? 'favorites--active' : 'favorites--inactive' }}
                 position-absolute top-0 end-0 m-2 z-3 p-1 border-0 shadow-sm"
-            aria-label="{{ $isFavorite ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti' }}">
+            aria-label="{{ $isFavorite ? __('ui.removeFromFavorites') : __('ui.addToFavorites') }}">
 
             <i class="fa-solid fa-carrot"></i>
 

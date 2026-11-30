@@ -1,7 +1,7 @@
 <x-layouts.app>
     <div class="container">
         <div class="my-5 text-center">
-            <h1>Revisor Dashboard</h1>
+            <h1>{{ __('ui.revisorDashboard') }}</h1>
         </div>
 
         @if($article_to_check)
@@ -17,7 +17,7 @@
 
                     <div class="col-12 col-lg-6">
                         <p class="text-start mb-4">
-                            Pubblicato da <span class="fw-bolder">{{ $article_to_check->user->name }}</span>
+                            {{ __('ui.publishedBy') }} <span class="fw-bolder">{{ $article_to_check->user->name }}</span>
                         </p>
                         <x-article.details :article="$article_to_check"/>
                         <x-revisor.accept-reject
@@ -33,7 +33,7 @@
 
                 <div class="alert alert-warning rounded-3" role="alert">
                     <i class="fa-solid fa-pen-to-square me-2"></i>
-                    Modifica a un annuncio già online. La versione attuale resta pubblicata finché non decidi.
+                    {{ __('ui.revisionNotice') }}
                 </div>
 
                 <div class="row g-4 g-lg-5 justify-content-center">
@@ -45,7 +45,7 @@
 
                     <div class="col-12 col-lg-6">
                         <p class="text-start mb-4">
-                            Modificato da <span class="fw-bolder">{{ $revision_to_check->article->user->name }}</span>
+                            {{ __('ui.editedBy') }} <span class="fw-bolder">{{ $revision_to_check->article->user->name }}</span>
                         </p>
                         <x-article.details :article="$revision_to_check"/>
                         <x-revisor.accept-reject
@@ -56,7 +56,7 @@
                 </div>
             </div>
         @else
-            <x-ui.empty-state>Non ci sono articoli da revisionare.</x-ui.empty-state>
+            <x-ui.empty-state>{{ __('ui.noArticlesToReview') }}</x-ui.empty-state>
         @endif
     </div>
 

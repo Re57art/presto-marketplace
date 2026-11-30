@@ -100,7 +100,7 @@ return [
     'contactSellerDetails_02' => 'Payment methods that are difficult to verify are discouraged, and it is recommended not to share unnecessary personal information (such as phone number or password).',
 
     'shipOrMeet' => 'Conclude the exchange',
-    'shipOrMeetDetails_01' => 'The buyer and seller can choose the delivery method: in person or shipping.',
+    'shipOrMeetDetails_01' => 'Choose together the most convenient option: if shipping, the seller must pack the item securely to keep it intact and send it to the address provided by the buyer.',
     'shipOrMeetDetails_02' => 'Alternatively, they can agree to meet in person in a public place and complete the exchange in person.',
 
     'startNow' => 'Ready to get started?',
@@ -227,4 +227,53 @@ return [
     'verifyEmailText' => 'We sent you a verification link. Click it to publish listings and apply as a reviewer.',
     'verifyEmailSent' => 'A new verification link has been sent.',
     'verifyEmailResend' => 'Resend the link',
+
+    // page titles
+    'editArticle' => 'Edit listing',
+
+    // listings by category
+    'allArticlesInCategory' => 'All listings in the :category category.',
+
+    // carousel / pagination
+    'previous' => 'Previous',
+    'next' => 'Next',
+    'pageNavigation' => 'Page navigation',
+    'imageAlt' => 'Image :number of the item :title',
+
+    // home - how it works images
+    'publishAnArticle' => 'Publish an item',
+    'shippingOrHandDelivery' => 'Shipping or hand delivery',
+
+    // footer - social
+    'socialConnect' => 'Get connected with us on social networks:',
+
+    // become revisor
+    'becomeRevisorLead' => 'Would you like to help keep the listings on Presto.it high quality? Send your request and an administrator will review it.',
+    'becomeRevisorWhy' => 'Why do you want to become a reviewer?',
+    'becomeRevisorExperience' => 'Experience and skills',
+    'becomeRevisorCv' => 'Attach your CV',
+    'becomeRevisorCvHint' => 'PDF or Word file, max 1MB',
+    'sendRequest' => 'Send request',
+
+    // revisor dashboard
+    'revisorDashboard' => 'Reviewer dashboard',
+    'editedBy' => 'Edited by',
+    'revisionNotice' => 'Edit to a listing that is already online. The current version stays published until you decide.',
+    'imageCount' => 'Image :number of :total',
+    'noImagesUploaded' => 'No images uploaded',
+
+    // image analysis
+    'noLabels' => 'No labels',
+    'analysisNotReady' => 'Analysis not available yet',
+    'reloadPage' => 'reload the page',
+    'safeSearchAdult' => 'Adult',
+    'safeSearchViolence' => 'Violence',
+    'safeSearchSpoof' => 'Spoof',
+    'safeSearchRacy' => 'Racy',
+    'safeSearchMedical' => 'Medical',
+
+    // navbar
+    'openNavMenu' => 'Open navigation menu',
+    'openUserMenu' => 'Open user menu',
+    'account' => 'Account',
 ];

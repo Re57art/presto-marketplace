@@ -19,7 +19,7 @@
             @foreach($article->images as $key => $image)
                 <div class="carousel-item @if($loop->first) active @endif">
                     <img src="{{ $image->getUrl(400, 300) }}" class="d-block hero-carousel-img w-100 h-100 object-fit-cover"
-                         alt="Immagine {{$key + 1}} dell'articolo {{$article->title}}">
+                         alt="{{ __('ui.imageAlt', ['number' => $key + 1, 'title' => $article->title]) }}">
                 </div>
 
             @endforeach

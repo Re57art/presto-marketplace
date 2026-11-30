@@ -7,7 +7,7 @@
                 data-bs-toggle="offcanvas"
                 data-bs-target="#browseOffcanvas"
                 aria-controls="browseOffcanvas"
-                aria-label="Apri il menu di navigazione">
+                aria-label="{{ __('ui.openNavMenu') }}">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -22,7 +22,7 @@
                 data-bs-toggle="offcanvas"
                 data-bs-target="#userOffcanvas"
                 aria-controls="userOffcanvas"
-                aria-label="Apri il menu utente">
+                aria-label="{{ __('ui.openUserMenu') }}">
             <i class="fa-regular fa-user fs-5 text-body"></i>
         </button>
 
@@ -31,7 +31,7 @@
              aria-labelledby="browseOffcanvasLabel">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="browseOffcanvasLabel"> {{ __('ui.browse') }}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Chiudi"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{{ __('ui.close') }}"></button>
             </div>
             <div class="offcanvas-body">
                 <x-navbar.menu-browse/>
@@ -41,8 +41,8 @@
         {{-- destra --}}
         <div class="offcanvas offcanvas-end" tabindex="-1" id="userOffcanvas" aria-labelledby="userOffcanvasLabel">
             <div class="offcanvas-header">
-                <h5 class="offcanvas-title" id="userOffcanvasLabel">Account</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Chiudi"></button>
+                <h5 class="offcanvas-title" id="userOffcanvasLabel">{{ __('ui.account') }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{{ __('ui.close') }}"></button>
             </div>
             <div class="offcanvas-body justify-content-lg-end">
                 <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3">

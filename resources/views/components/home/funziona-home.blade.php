@@ -19,7 +19,7 @@
                 <div class="mb-4">
                     <img
                         src=" img/ComeFunziona/Carica.png"
-                        alt="Pubblica un articolo"
+                        alt="{{ __('ui.publishAnArticle') }}"
                         class="img-fluid"
                         style="height: 170px; width: 100%; object-fit: contain;"
                     >
@@ -43,7 +43,7 @@
                 <div class="mb-4">
                     <img
                         src=" img/ComeFunziona/Contatta.png"
-                        alt="Contatta il venditore"
+                        alt="{{ __('ui.contactSeller') }}"
                         class="img-fluid"
                         style="height: 170px; width: 100%; object-fit: contain;"
                     >
@@ -67,7 +67,7 @@
                 <div class="mb-4">
                     <img
                         src=" img/ComeFunziona/spedisci.png"
-                        alt="Spedizione o consegna a mano"
+                        alt="{{ __('ui.shippingOrHandDelivery') }}"
                         class="img-fluid"
                         style="height: 170px; width: 100%; object-fit: contain;"
                     >

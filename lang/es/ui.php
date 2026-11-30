@@ -100,7 +100,7 @@ return [
     'contactSellerDetails_02' => 'Se desaconsejan métodos de pago difíciles de verificar y se recomienda no compartir datos personales innecesarios (como el número de teléfono o la contraseña).',
 
     'shipOrMeet' => 'Concluye el intercambio',
-    'shipOrMeetDetails_01' => 'El comprador y el vendedor pueden elegir el método de entrega: en persona o envío.',
+    'shipOrMeetDetails_01' => 'Elegid juntos la opción más cómoda: en caso de envío, el vendedor deberá embalar el artículo de forma segura para garantizar su integridad y enviarlo a la dirección facilitada por el comprador.',
     'shipOrMeetDetails_02' => 'Alternativamente, pueden acordar encontrarse en persona en un lugar público y completar el intercambio en persona.',
 
     'startNow' => '¿Listo para empezar?',
@@ -227,4 +227,53 @@ return [
     'verifyEmailText' => 'Te hemos enviado un enlace de verificación. Haz clic en él para publicar anuncios y postularte como revisor.',
     'verifyEmailSent' => 'Se ha enviado un nuevo enlace de verificación.',
     'verifyEmailResend' => 'Reenviar el enlace',
+
+    // page titles
+    'editArticle' => 'Editar anuncio',
+
+    // listings by category
+    'allArticlesInCategory' => 'Todos los anuncios de la categoría :category.',
+
+    // carousel / pagination
+    'previous' => 'Anterior',
+    'next' => 'Siguiente',
+    'pageNavigation' => 'Navegación de páginas',
+    'imageAlt' => 'Imagen :number del artículo :title',
+
+    // home - how it works images
+    'publishAnArticle' => 'Publica un artículo',
+    'shippingOrHandDelivery' => 'Envío o entrega en mano',
+
+    // footer - social
+    'socialConnect' => 'Síguenos en las redes sociales:',
+
+    // become revisor
+    'becomeRevisorLead' => '¿Te gustaría contribuir a la calidad de los anuncios publicados en Presto.it? Envía tu solicitud y un administrador la valorará.',
+    'becomeRevisorWhy' => '¿Por qué quieres ser revisor?',
+    'becomeRevisorExperience' => 'Experiencia y competencias',
+    'becomeRevisorCv' => 'Adjunta tu currículum',
+    'becomeRevisorCvHint' => 'Archivo PDF o Word, máx. 1 MB',
+    'sendRequest' => 'Enviar solicitud',
+
+    // revisor dashboard
+    'revisorDashboard' => 'Panel del revisor',
+    'editedBy' => 'Modificado por',
+    'revisionNotice' => 'Modificación de un anuncio ya publicado. La versión actual sigue publicada hasta que decidas.',
+    'imageCount' => 'Imagen :number de :total',
+    'noImagesUploaded' => 'No se ha subido ninguna imagen',
+
+    // image analysis
+    'noLabels' => 'Sin etiquetas',
+    'analysisNotReady' => 'Análisis aún no disponible',
+    'reloadPage' => 'recarga la página',
+    'safeSearchAdult' => 'Adulto',
+    'safeSearchViolence' => 'Violencia',
+    'safeSearchSpoof' => 'Falsificación',
+    'safeSearchRacy' => 'Provocativo',
+    'safeSearchMedical' => 'Médico',
+
+    // navbar
+    'openNavMenu' => 'Abrir el menú de navegación',
+    'openUserMenu' => 'Abrir el menú de usuario',
+    'account' => 'Cuenta',
 ];

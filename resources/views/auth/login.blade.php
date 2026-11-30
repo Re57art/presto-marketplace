@@ -1,4 +1,4 @@
-<x-layouts.app title="Accedi">
+<x-layouts.app :title="__('ui.Login')">
     <div class="container">
         <div class="row">
             <div class="col-lg-6 my-5 mx-auto card-login rounded shadow p-5">

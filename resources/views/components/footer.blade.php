@@ -100,7 +100,7 @@
         <div class="row p-4 border-bottom gap-2 gap-md-0">
 
             <div class="col-md-6 d-flex flex-column justify-content-center">
-                <span class="text-center">Get connected with us on social networks:</span>
+                <span class="text-center">{{ __('ui.socialConnect') }}</span>
                 <div class=" d-flex gap-3 justify-content-center">
                     <a href="" class="text-reset">
                         <i class="fab fa-facebook-f"></i>
