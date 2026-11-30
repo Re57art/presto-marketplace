@@ -44,6 +44,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/articolo/{article}', [ArticleController::class, 'destroy'])->can('delete', 'article')->name('article.destroy');
     Route::get('/revisor/become', [RevisorController::class, 'become'])->name('revisor.become');
     Route::post('/revisor/request', [RevisorController::class, 'becomeMail'])->name('revisor.becomeMail');
+    Route::view('/impostazioni', 'settings.index')->name('settings');
 });
 
 // solo revisori

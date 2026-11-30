@@ -1,5 +1,5 @@
-@props(['field'])
+@props(['field', 'bag' => 'default'])
 
-@error($field)
+@error($field, $bag)
     <p class="small text-danger">{{ $message }}</p>
 @enderror
