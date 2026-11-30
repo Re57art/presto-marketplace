@@ -54,6 +54,7 @@ Route::middleware(['auth', 'isRevisor'])->group(function () {
     Route::patch('/reject/{article}', [RevisorController::class, 'reject'])->name('revisor.reject');
     Route::patch('/revisione/{revision}/accept', [RevisorController::class, 'acceptRevision'])->name('revisor.acceptRevision');
     Route::patch('/revisione/{revision}/reject', [RevisorController::class, 'rejectRevision'])->name('revisor.rejectRevision');
+    Route::patch('/revisor/annulla', [RevisorController::class, 'undo'])->name('revisor.undo');
 });
 
 // solo admin
@@ -61,4 +62,11 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
     // la mail può aprire solo un link (GET), quindi la promozione passa da una pagina di conferma
     Route::get('/admin/revisori/{user}', [AdminController::class, 'confirmRevisor'])->name('admin.confirmRevisor');
     Route::post('/admin/revisori/{user}', [AdminController::class, 'makeRevisor'])->name('admin.makeRevisor');
+});
+
+// messaggi tra acquirente e venditore
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/messaggi', [\App\Http\Controllers\MessageController::class, 'index'])->name('messages.index');
+    Route::get('/messaggi/{conversation}', [\App\Http\Controllers\MessageController::class, 'show'])->can('view', 'conversation')->name('messages.show');
+    Route::post('/annunci/{article}/conversazione', [\App\Http\Controllers\MessageController::class, 'start'])->name('messages.start');
 });

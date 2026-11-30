@@ -15,14 +15,16 @@
     </p>
 
     <div class="d-grid gap-2">
-        @auth
-            <button type="button" class="btn btn-lg btn-primary"
-                    data-bs-toggle="modal" data-bs-target="#contactSellerModal-{{ $article->id }}">
-                {{ __('ui.contactTheSeller') }}
-            </button>
-        @else
+        @guest
             <a href="{{ route('login') }}" class="btn btn-lg btn-primary">{{ __('ui.contactTheSeller') }}</a>
-        @endauth
+        @elseif(auth()->id() === $article->user_id)
+            <a href="{{ route('messages.index') }}" class="btn btn-lg btn-outline-secondary">{{ __('ui.seeYourConversations') }}</a>
+        @else
+            <form action="{{ route('messages.start', $article) }}" method="POST" class="d-grid">
+                @csrf
+                <button type="submit" class="btn btn-lg btn-primary">{{ __('ui.contactTheSeller') }}</button>
+            </form>
+        @endguest
 
         <livewire:favorite-button
             :article="$article"
@@ -47,5 +49,3 @@
         <span><span class="fw-semibold">{{ __('ui.shopSafely') }}.</span> {{ __('ui.doNotSendAdvancePaymentsOutsideThePlatform') }}</span>
     </p>
 </div>
-
-<x-article.contatta :article="$article"/>
