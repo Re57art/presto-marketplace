@@ -21,7 +21,6 @@ return [
     'favorites' => 'Favoritos',
     'messages' => 'Mensajes',
     'myListings' => 'Mis anuncios',
-    'myOrders' => 'Pedidos',
     'settings' => 'Configuración',
     'reviews' => 'Moderación',
     'pendingReviews' => 'revisión pendiente|revisiones pendientes',
@@ -137,7 +136,6 @@ return [
 
     'usefulLinks' => 'Enlaces útiles',
     'becomeRevisor' => 'Conviértete en moderador',
-    'orders' => 'Pedidos',
     'feedback' => 'Comentarios',
 
     'contacts' => 'Contactos',
@@ -214,10 +212,10 @@ return [
     'revisionRejected' => 'Has rechazado los cambios del anuncio :title',
     'revisorRequestSent' => 'Solicitud para ser revisor enviada',
     'revisorRequestTooMany' => 'Has enviado demasiadas solicitudes, inténtalo más tarde.',
+    'revisorRequestNotFound' => 'Esta solicitud ya no existe: ya se ha gestionado o el enlace no es válido.',
     'revisorPromoted' => ':name ahora es revisor',
     'confirmRevisorTitle' => 'Nuevo revisor',
     'confirmRevisorText' => '¿Quieres hacer revisor a :name (:email)?',
-    'alreadyRevisor' => ':name ya es revisor.',
     'makeRevisor' => 'Hacer revisor',
     'backHome' => 'Volver al inicio',
     'verifyEmailTitle' => 'Verifica tu email',
@@ -414,4 +412,16 @@ return [
     'quickReplyPickup' => 'Puedes pasar a recogerlo cuando quieras.',
     'quickReplyThanks' => '¡Gracias por tu interés!',
     'suggestedOffers' => 'Ofertas sugeridas',
+
+    // demo
+    'demoAccounts' => 'Cuentas demo',
+    'demoAccountsText' => 'Elige una cuenta para rellenar el email y la contraseña.',
+    'demoRole' => 'Rol',
+    'demoUse' => 'Usar',
+    'demoUseAs' => 'Usar la cuenta :role',
+    'demoRole_seller' => 'Vendedor',
+    'demoRole_revisor1' => 'Revisor',
+    'demoRole_revisor2' => 'Revisor',
+    'demoRole_admin' => 'Administrador',
+    'demoAccountLocked' => 'Cuenta demo: el perfil, la contraseña y la autenticación en dos pasos no se pueden modificar.',
 ];

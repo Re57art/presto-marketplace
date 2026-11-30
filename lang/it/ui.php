@@ -21,7 +21,6 @@ return [
     'favorites' => 'Preferiti',
     'messages' => 'Messaggi',
     'myListings' => 'I miei annunci',
-    'myOrders' => 'Ordini',
     'settings' => 'Impostazioni',
     'reviews' => 'Revisioni',
     'pendingReviews' => 'revisione in attesa|revisioni in attesa',
@@ -137,7 +136,6 @@ return [
 
     'usefulLinks' => 'Link utili',
     'becomeRevisor' => 'Diventa revisore',
-    'orders' => 'Ordini',
     'feedback' => 'Feedback',
 
     'contacts' => 'Contatti',
@@ -214,10 +212,10 @@ return [
     'revisionRejected' => 'Hai rifiutato le modifiche all\'annuncio :title',
     'revisorRequestSent' => 'Richiesta per diventare revisore inviata',
     'revisorRequestTooMany' => 'Hai già inviato troppe richieste, riprova più tardi.',
+    'revisorRequestNotFound' => 'Questa candidatura non esiste più: è già stata gestita oppure il link non è valido.',
     'revisorPromoted' => ':name ora è un revisore',
     'confirmRevisorTitle' => 'Nuovo revisore',
     'confirmRevisorText' => 'Vuoi rendere revisore :name (:email)?',
-    'alreadyRevisor' => ':name è già un revisore.',
     'makeRevisor' => 'Rendi revisore',
     'backHome' => 'Torna alla home',
     'verifyEmailTitle' => 'Verifica la tua email',
@@ -414,4 +412,16 @@ return [
     'quickReplyPickup' => 'Puoi passare a ritirarlo quando vuoi.',
     'quickReplyThanks' => 'Grazie per l\'interesse!',
     'suggestedOffers' => 'Offerte suggerite',
+
+    // demo
+    'demoAccounts' => 'Account demo',
+    'demoAccountsText' => 'Scegli un account per compilare email e password.',
+    'demoRole' => 'Ruolo',
+    'demoUse' => 'Usa',
+    'demoUseAs' => 'Usa l\'account :role',
+    'demoRole_seller' => 'Venditore',
+    'demoRole_revisor1' => 'Revisore',
+    'demoRole_revisor2' => 'Revisore',
+    'demoRole_admin' => 'Amministratore',
+    'demoAccountLocked' => 'Account demo: profilo, password e autenticazione a due fattori non si possono modificare.',
 ];

@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Article;
+use App\Models\Category;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
@@ -52,19 +53,19 @@ test('the verify email page renders', function () {
 });
 
 test('a card falls back to the original photo until the resized one exists', function () {
-    Illuminate\Support\Facades\Storage::fake('public');
+    Storage::fake('public');
     $article = Article::factory()->accepted()->create();
     $image = $article->images()->create(['path' => "articles/{$article->id}/photo.jpg"]);
 
     $this->get(route('article.index'))->assertSee($image->getUrl(), false)->assertDontSee($image->getUrl(400, 300), false);
 
-    Illuminate\Support\Facades\Storage::disk('public')->put("articles/{$article->id}/crop_400x300_photo.jpg", 'x');
+    Storage::disk('public')->put("articles/{$article->id}/crop_400x300_photo.jpg", 'x');
 
     $this->get(route('article.index'))->assertSee($image->getUrl(400, 300), false);
 });
 
 test('the search bar preselects the category being browsed or searched', function () {
-    $category = App\Models\Category::factory()->create();
+    $category = Category::factory()->create();
 
     $this->get(route('article.byCategory', $category))
         ->assertSee('<option value="'.$category->id.'" selected', false);

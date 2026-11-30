@@ -46,11 +46,6 @@
                 </a>
             </li>
             <li>
-                <a class="dropdown-item dropdown-style" href="#">
-                    <i class="fa-solid fa-bag-shopping me-2"></i> {{ __('ui.myOrders') }}
-                </a>
-            </li>
-            <li>
                 <a class="dropdown-item dropdown-style" href="{{ route('settings') }}">
                     <i class="fa-solid fa-gear me-2"></i> {{ __('ui.settings') }}
                 </a>
@@ -114,11 +109,6 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('article.myArticles') }}">
                 <i class="fa-solid fa-rectangle-list me-2"></i> {{ __('ui.myListings') }}
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#">
-                <i class="fa-solid fa-bag-shopping me-2"></i> {{ __('ui.myOrders') }}
             </a>
         </li>
         <li class="nav-item">

@@ -115,17 +115,6 @@ new class extends Component {
                            wire:model.blur="form.delivery_shipping">
                     <label for="delivery_shipping" class="form-check-label">{{ __('ui.formShipping') }}</label>
                 </div>
-
-                {{--  bisogna fare una migrazione prima di implementare questa funzionalità  --}}
-                {{--<label for="condition" class="form-label mt-3 ">Condizioni</label>
-                    <select class="form-select" id="condition" name="condition">
-                        <option selected disabled>In quale condizione è il prodotto?</option>
-                        <option>Nuovo con cartellino</option>
-                        <option>Nuovo</option>
-                        <option>Ottime</option>
-                        <option>Buone</option>
-                        <option>Accettabili</option>
-                    </select>--}}
             </div>
 
             <div class="col-12 col-md-6 d-flex flex-column">

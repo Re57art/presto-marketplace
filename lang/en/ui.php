@@ -21,7 +21,6 @@ return [
     'favorites' => 'Favorites',
     'messages' => 'Messages',
     'myListings' => 'My listings',
-    'myOrders' => 'Orders',
     'settings' => 'Settings',
     'reviews' => 'Moderation',
     'pendingReviews' => 'pending review|pending reviews',
@@ -137,7 +136,6 @@ return [
 
     'usefulLinks' => 'Useful links',
     'becomeRevisor' => 'Become a moderator',
-    'orders' => 'Orders',
     'feedback' => 'Feedback',
 
     'contacts' => 'Contacts',
@@ -214,10 +212,10 @@ return [
     'revisionRejected' => 'You rejected the changes to :title',
     'revisorRequestSent' => 'Your request to become a reviewer has been sent',
     'revisorRequestTooMany' => 'You\'ve sent too many requests, please try again later.',
+    'revisorRequestNotFound' => 'This application no longer exists: it was already handled or the link isn\'t valid.',
     'revisorPromoted' => ':name is now a reviewer',
     'confirmRevisorTitle' => 'New reviewer',
     'confirmRevisorText' => 'Do you want to make :name (:email) a reviewer?',
-    'alreadyRevisor' => ':name is already a reviewer.',
     'makeRevisor' => 'Make reviewer',
     'backHome' => 'Back to home',
     'verifyEmailTitle' => 'Verify your email',
@@ -414,4 +412,16 @@ return [
     'quickReplyPickup' => 'You can pick it up whenever you like.',
     'quickReplyThanks' => 'Thanks for your interest!',
     'suggestedOffers' => 'Suggested offers',
+
+    // demo
+    'demoAccounts' => 'Demo accounts',
+    'demoAccountsText' => 'Pick an account to fill in email and password.',
+    'demoRole' => 'Role',
+    'demoUse' => 'Use',
+    'demoUseAs' => 'Use the :role account',
+    'demoRole_seller' => 'Seller',
+    'demoRole_revisor1' => 'Reviewer',
+    'demoRole_revisor2' => 'Reviewer',
+    'demoRole_admin' => 'Admin',
+    'demoAccountLocked' => 'Demo account: profile, password and two-factor authentication can\'t be changed.',
 ];
