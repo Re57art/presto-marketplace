@@ -8,6 +8,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
@@ -47,6 +48,7 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(function (CommandStarting $event) {
             if (in_array($event->command, ['migrate:fresh', 'migrate:refresh'], true)) {
                 Storage::disk('public')->deleteDirectory('articles');
+                File::delete(glob(config('scout.tntsearch.storage').'/*.index'));
             }
         });
     }

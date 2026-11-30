@@ -14,6 +14,9 @@ class Article extends Model
 {
     use HasFactory, Searchable;
 
+    // cerca anche le parole iniziate: "smart" trova "smartphone"
+    public $asYouType = true;
+
     protected $fillable = [
         'title',
         'city',
