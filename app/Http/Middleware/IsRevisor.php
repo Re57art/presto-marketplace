@@ -21,11 +21,8 @@ class IsRevisor
             return $next($request);
         }
 
-        return redirect()->route('homepage')->with('error', 'Zona riservata ai revisori');
-
-        /*
-        per evitare enumeration attack sarebbe meglio abort(404) o al massimo abort(403), ma abbiamo iniziato con questo standard di feedback ui, quindi l'ho tenuto pure nel middleware isAdmin
-        */
+        // 404 e non redirect: non riveliamo che la pagina esiste
+        abort(404);
 
     }
 }

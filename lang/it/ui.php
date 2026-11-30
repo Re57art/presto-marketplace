@@ -205,4 +205,26 @@ return [
     // login
     'Login' => 'Accedi',
     'DontHaveAccount' => 'Non hai un account?',
+
+    // revisor / admin / email verification
+    'cannotAcceptOwn' => 'Non puoi approvare l\'annuncio :title perché ne sei l\'autore',
+    'cannotRejectOwn' => 'Non puoi rifiutare l\'annuncio :title perché ne sei l\'autore',
+    'articleAccepted' => 'Hai accettato l\'annuncio :title',
+    'articleRejected' => 'Hai rifiutato l\'annuncio :title',
+    'cannotAcceptOwnRevision' => 'Non puoi approvare le modifiche all\'annuncio :title perché ne sei l\'autore',
+    'cannotRejectOwnRevision' => 'Non puoi rifiutare le modifiche all\'annuncio :title perché ne sei l\'autore',
+    'revisionAccepted' => 'Hai accettato le modifiche all\'annuncio :title',
+    'revisionRejected' => 'Hai rifiutato le modifiche all\'annuncio :title',
+    'revisorRequestSent' => 'Richiesta per diventare revisore inviata',
+    'revisorRequestTooMany' => 'Hai già inviato troppe richieste, riprova più tardi.',
+    'revisorPromoted' => ':name ora è un revisore',
+    'confirmRevisorTitle' => 'Nuovo revisore',
+    'confirmRevisorText' => 'Vuoi rendere revisore :name (:email)?',
+    'alreadyRevisor' => ':name è già un revisore.',
+    'makeRevisor' => 'Rendi revisore',
+    'backHome' => 'Torna alla home',
+    'verifyEmailTitle' => 'Verifica la tua email',
+    'verifyEmailText' => 'Ti abbiamo inviato un link di verifica. Clicca sul link per pubblicare annunci e candidarti come revisore.',
+    'verifyEmailSent' => 'Nuovo link di verifica inviato.',
+    'verifyEmailResend' => 'Invia di nuovo il link',
 ];

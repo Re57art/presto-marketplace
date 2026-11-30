@@ -15,8 +15,6 @@ class IsAdminMiddleware
             return $next($request);
         }
 
-        return redirect()->route('homepage')->with('error', 'Zona riservata agli amministratori');
-
-        //        abort(403);
+        abort(404);
     }
 }

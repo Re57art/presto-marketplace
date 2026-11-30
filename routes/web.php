@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 // Homepage
 Route::get('/', [PublicController::class, 'homepage'])->name('homepage');
 Route::get('/article/search', [PublicController::class, 'searchArticles'])->name('article.search');
-Route::post('lang/{lang}', [PublicController::class, 'setLanguage'])->name('setLocale');
+Route::post('lang/{lang}', [PublicController::class, 'setLanguage'])->whereIn('lang', config('app.available_locales'))->name('setLocale');
 
 // Articoli
 Route::get('/articoli', [ArticleController::class, 'index'])->name('article.index');
@@ -30,20 +30,24 @@ Route::get('/come-funziona', [PublicController::class, 'howItWorks'])->name('how
 
 // post-auth
 Route::middleware('auth')->group(function () {
-    Route::get('/create/article', [ArticleController::class, 'create'])->name('article.create');
-    Route::get('/modifica/articolo/{article}', [ArticleController::class, 'edit'])->name('article.edit');
-    Route::delete('/articolo/{article}', [ArticleController::class, 'destroy'])->name('article.destroy');
     Route::get('/i-miei-articoli', [ArticleController::class, 'myArticles'])->name('article.myArticles');
-    Route::get('/revisor/become', [RevisorController::class, 'become'])->name('revisor.become');
-    Route::post('/revisor/request', [RevisorController::class, 'becomeMail'])->name('revisor.becomeMail');
 
     // preferiti
     Route::get('/i-miei-preferiti', [FavoriteController::class, 'index'])->name('favorites.index');
 
 });
 
+// post-auth + email verificata
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/create/article', [ArticleController::class, 'create'])->name('article.create');
+    Route::get('/modifica/articolo/{article}', [ArticleController::class, 'edit'])->can('update', 'article')->name('article.edit');
+    Route::delete('/articolo/{article}', [ArticleController::class, 'destroy'])->can('delete', 'article')->name('article.destroy');
+    Route::get('/revisor/become', [RevisorController::class, 'become'])->name('revisor.become');
+    Route::post('/revisor/request', [RevisorController::class, 'becomeMail'])->name('revisor.becomeMail');
+});
+
 // solo revisori
-Route::middleware('isRevisor')->group(function () {
+Route::middleware(['auth', 'isRevisor'])->group(function () {
     Route::get('revisor/index', [RevisorController::class, 'index'])->name('revisor.index');
     Route::patch('/accept/{article}', [RevisorController::class, 'accept'])->name('revisor.accept');
     Route::patch('/reject/{article}', [RevisorController::class, 'reject'])->name('revisor.reject');
@@ -52,6 +56,8 @@ Route::middleware('isRevisor')->group(function () {
 });
 
 // solo admin
-Route::middleware('isAdmin')->group(function () {
-    Route::get('/make/revisor/{user}', [AdminController::class, 'makeRevisor'])->name('make.revisor');
+Route::middleware(['auth', 'isAdmin'])->group(function () {
+    // la mail può aprire solo un link (GET), quindi la promozione passa da una pagina di conferma
+    Route::get('/admin/revisori/{user}', [AdminController::class, 'confirmRevisor'])->name('admin.confirmRevisor');
+    Route::post('/admin/revisori/{user}', [AdminController::class, 'makeRevisor'])->name('admin.makeRevisor');
 });

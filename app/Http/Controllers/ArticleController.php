@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Category;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
@@ -15,8 +16,6 @@ class ArticleController extends Controller
 
     public function edit(Article $article)
     {
-        abort_if($article->user_id !== auth()->id(), 403);
-
         return view('article.update', [
             'article' => $article,
         ]);
@@ -24,8 +23,6 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
-        abort_if($article->user_id !== auth()->id(), 403);
-
         Storage::disk('public')->deleteDirectory("articles/{$article->id}");
         $article->delete();
 
@@ -43,7 +40,7 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
-        abort_if($article->is_accepted !== true && $article->user_id !== auth()->id(), 404);
+        Gate::authorize('view', $article);
 
         return view('article.show', [
             'article' => $article,

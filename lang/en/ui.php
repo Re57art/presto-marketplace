@@ -205,4 +205,26 @@ return [
     // login
     'Login' => 'Login',
     'DontHaveAccount' => 'Don\'t have an account?',
+
+    // revisor / admin / email verification
+    'cannotAcceptOwn' => 'You can\'t approve the listing :title because you\'re its author',
+    'cannotRejectOwn' => 'You can\'t reject the listing :title because you\'re its author',
+    'articleAccepted' => 'You accepted the listing :title',
+    'articleRejected' => 'You rejected the listing :title',
+    'cannotAcceptOwnRevision' => 'You can\'t approve the changes to :title because you\'re its author',
+    'cannotRejectOwnRevision' => 'You can\'t reject the changes to :title because you\'re its author',
+    'revisionAccepted' => 'You accepted the changes to :title',
+    'revisionRejected' => 'You rejected the changes to :title',
+    'revisorRequestSent' => 'Your request to become a reviewer has been sent',
+    'revisorRequestTooMany' => 'You\'ve sent too many requests, please try again later.',
+    'revisorPromoted' => ':name is now a reviewer',
+    'confirmRevisorTitle' => 'New reviewer',
+    'confirmRevisorText' => 'Do you want to make :name (:email) a reviewer?',
+    'alreadyRevisor' => ':name is already a reviewer.',
+    'makeRevisor' => 'Make reviewer',
+    'backHome' => 'Back to home',
+    'verifyEmailTitle' => 'Verify your email',
+    'verifyEmailText' => 'We sent you a verification link. Click it to publish listings and apply as a reviewer.',
+    'verifyEmailSent' => 'A new verification link has been sent.',
+    'verifyEmailResend' => 'Resend the link',
 ];

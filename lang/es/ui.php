@@ -205,4 +205,26 @@ return [
     // login
     'Login' => 'Iniciar sesión',
     'DontHaveAccount' => '¿No tienes una cuenta?',
+
+    // revisor / admin / email verification
+    'cannotAcceptOwn' => 'No puedes aprobar el anuncio :title porque eres su autor',
+    'cannotRejectOwn' => 'No puedes rechazar el anuncio :title porque eres su autor',
+    'articleAccepted' => 'Has aceptado el anuncio :title',
+    'articleRejected' => 'Has rechazado el anuncio :title',
+    'cannotAcceptOwnRevision' => 'No puedes aprobar los cambios del anuncio :title porque eres su autor',
+    'cannotRejectOwnRevision' => 'No puedes rechazar los cambios del anuncio :title porque eres su autor',
+    'revisionAccepted' => 'Has aceptado los cambios del anuncio :title',
+    'revisionRejected' => 'Has rechazado los cambios del anuncio :title',
+    'revisorRequestSent' => 'Solicitud para ser revisor enviada',
+    'revisorRequestTooMany' => 'Has enviado demasiadas solicitudes, inténtalo más tarde.',
+    'revisorPromoted' => ':name ahora es revisor',
+    'confirmRevisorTitle' => 'Nuevo revisor',
+    'confirmRevisorText' => '¿Quieres hacer revisor a :name (:email)?',
+    'alreadyRevisor' => ':name ya es revisor.',
+    'makeRevisor' => 'Hacer revisor',
+    'backHome' => 'Volver al inicio',
+    'verifyEmailTitle' => 'Verifica tu email',
+    'verifyEmailText' => 'Te hemos enviado un enlace de verificación. Haz clic en él para publicar anuncios y postularte como revisor.',
+    'verifyEmailSent' => 'Se ha enviado un nuevo enlace de verificación.',
+    'verifyEmailResend' => 'Reenviar el enlace',
 ];

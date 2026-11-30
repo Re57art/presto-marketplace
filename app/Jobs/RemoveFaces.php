@@ -44,9 +44,10 @@ class RemoveFaces implements ShouldQueue
         $src = storage_path('app/public/'.$i->path);
 
         $image = file_get_contents($src);
-        putenv('GOOGLE_APPLICATION_CREDENTIALS='.base_path('google_credential.json'));
 
-        $googleVisionClient = new ImageAnnotatorClient;
+        $googleVisionClient = new ImageAnnotatorClient([
+            'credentials' => config('services.google_vision.credentials'),
+        ]);
         $google_image = new VisionImage([
             'content' => $image,
         ]);

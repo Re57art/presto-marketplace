@@ -440,6 +440,8 @@ class DemoArticlesSeeder extends Seeder
             ['email' => 'demo@presto.it'],
             ['name' => 'Demo Venditore', 'password' => bcrypt('password')],
         );
+        $user->email_verified_at ??= now();
+        $user->save();
 
         foreach (Article::where('user_id', $user->id)->pluck('id') as $id) {
             Storage::disk('public')->deleteDirectory("articles/{$id}");

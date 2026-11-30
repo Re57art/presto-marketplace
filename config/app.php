@@ -123,6 +123,8 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'available_locales' => ['it', 'en', 'es'],
+
     'revisor_restrictions' => (bool) env('REVISOR_RESTRICTIONS', true),
 
 ];

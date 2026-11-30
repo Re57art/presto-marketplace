@@ -3,14 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Support\Facades\Artisan;
 
 class AdminController extends Controller
 {
+    public function confirmRevisor(User $user)
+    {
+        return view('admin.confirm-revisor', compact('user'));
+    }
+
     public function makeRevisor(User $user)
     {
-        Artisan::call('make:user-revisor', ['email' => $user->email]);
+        $user->is_revisor = true;
+        $user->save();
 
-        return redirect()->back();
+        return redirect()->route('homepage')->with('message', __('ui.revisorPromoted', ['name' => $user->name]));
     }
 }

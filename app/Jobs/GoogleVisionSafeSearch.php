@@ -42,9 +42,10 @@ class GoogleVisionSafeSearch implements ShouldQueue
         // findOrFail() metodo che fa la stessa cosa di righe 36-40
 
         $image = file_get_contents(storage_path('app/public/'.$i->path));
-        putenv('GOOGLE_APPLICATION_CREDENTIALS='.base_path('google_credential.json'));
 
-        $googleVisionClient = new ImageAnnotatorClient;
+        $googleVisionClient = new ImageAnnotatorClient([
+            'credentials' => config('services.google_vision.credentials'),
+        ]);
         $google_image = new VisionImage([
             'content' => $image,
         ]);

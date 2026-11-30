@@ -160,13 +160,13 @@
                             <tr>
                                 <td align="center" style="border-radius:6px; background-color:#d97841;">
                                     <!--[if mso]>
-                                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ route('make.revisor', $user) }}" style="height:46px;v-text-anchor:middle;width:240px;" arcsize="12%" stroke="f" fillcolor="#d97841">
+                                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ route('admin.confirmRevisor', $user) }}" style="height:46px;v-text-anchor:middle;width:240px;" arcsize="12%" stroke="f" fillcolor="#d97841">
                                     <w:anchorlock/>
                                     <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">Rendi revisore</center>
                                     </v:roundrect>
                                     <![endif]-->
                                     <!--[if !mso]><!-->
-                                    <a href="{{ route('make.revisor', $user) }}"
+                                    <a href="{{ route('admin.confirmRevisor', $user) }}"
                                        style="display:inline-block; padding:14px 32px; font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:bold; color:#ffffff; text-decoration:none; border-radius:6px;">Rendi
                                         revisore</a>
                                     <!--<![endif]-->

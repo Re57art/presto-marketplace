@@ -43,7 +43,7 @@ class PublicController extends Controller
 
     }
 
-    public function setLanguage($lang)
+    public function setLanguage(string $lang)
     {
         session()->put('locale', $lang);
 

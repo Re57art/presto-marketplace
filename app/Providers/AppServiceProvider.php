@@ -3,12 +3,14 @@
 namespace App\Providers;
 
 use App\Models\Category;
+use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 use Illuminate\Console\Events\CommandFinished;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,8 +29,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
-        /* Rende categories disponibile in tutte le views con la variabile $categories.
-           La query parte solo quando una view viene renderizzata, una volta per richiesta. */
+        Livewire::addPersistentMiddleware([EnsureEmailIsVerified::class]);
+
+        /* Rende categories disponibile in tutte le views con la variabile $categories */
         View::composer('*', function ($view) {
             if (! $view->offsetExists('categories')) {
                 $view->with('categories', once(fn () => Category::orderBy('name')->get()));

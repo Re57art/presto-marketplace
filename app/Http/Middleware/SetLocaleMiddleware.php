@@ -16,7 +16,12 @@ class SetLocaleMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $localeLanguage = session('locale', 'it');
+        $localeLanguage = session('locale');
+
+        if (! in_array($localeLanguage, config('app.available_locales'), true)) {
+            $localeLanguage = config('app.locale');
+        }
+
         App::setLocale($localeLanguage);
 
         return $next($request);
