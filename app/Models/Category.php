@@ -14,6 +14,23 @@ class Category extends Model
         'name',
     ];
 
+    public function icon(): string
+    {
+        return match ($this->name) {
+            'Elettronica' => 'fa-laptop',
+            'Abbigliamento' => 'fa-shirt',
+            'Salute e Bellezza' => 'fa-spa',
+            'Casa e Giardino' => 'fa-couch',
+            'Giocattoli' => 'fa-puzzle-piece',
+            'Sport' => 'fa-futbol',
+            'Animali Domestici' => 'fa-paw',
+            'Libri e Riviste' => 'fa-book-open',
+            'Accessori' => 'fa-glasses',
+            'Motori' => 'fa-car',
+            default => 'fa-tag',
+        };
+    }
+
     public function articles(): HasMany
     {
         return $this->hasMany(Article::class);

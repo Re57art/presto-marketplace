@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 70 920 360" role="img" aria-hidden="true">
+  <ellipse cx="660" cy="412" rx="400" ry="16" fill="#56514b" opacity=".08"/>
+  <g>
+    <ellipse cx="380" cy="252" rx="24" ry="78" fill="#668968"/>
+    <ellipse cx="342" cy="276" rx="19" ry="62" transform="rotate(-32 342 276)" fill="#4e6950"/>
+    <ellipse cx="418" cy="276" rx="19" ry="62" transform="rotate(32 418 276)" fill="#a7b89a"/>
+    <ellipse cx="322" cy="312" rx="14" ry="42" transform="rotate(-58 322 312)" fill="#668968"/>
+    <ellipse cx="438" cy="312" rx="14" ry="42" transform="rotate(58 438 312)" fill="#4e6950"/>
+    <path d="M338 336h84l-10 72h-64z" fill="#d97841"/>
+    <rect x="330" y="322" width="100" height="20" rx="7" fill="#b25724"/>
+  </g>
+  <g>
+    <rect x="520" y="206" width="210" height="136" rx="42" fill="#668968"/>
+    <rect x="592" y="236" width="72" height="62" rx="18" transform="rotate(-8 628 267)" fill="#e2b447"/>
+    <rect x="504" y="300" width="242" height="62" rx="24" fill="#7f9e80"/>
+    <rect x="478" y="268" width="52" height="104" rx="22" fill="#4e6950"/>
+    <rect x="720" y="268" width="52" height="104" rx="22" fill="#4e6950"/>
+    <rect x="496" y="362" width="258" height="16" rx="8" fill="#c08a52"/>
+    <rect x="514" y="372" width="12" height="38" rx="5" fill="#8a5a33"/>
+    <rect x="724" y="372" width="12" height="38" rx="5" fill="#8a5a33"/>
+  </g>
+  <g>
+    <ellipse cx="866" cy="405" rx="42" ry="8" fill="#56514b"/>
+    <rect x="862" y="164" width="8" height="242" rx="4" fill="#56514b"/>
+    <path d="M818 178h96l-20-70h-56z" fill="#e2b447"/>
+    <rect x="814" y="174" width="104" height="10" rx="5" fill="#c99a2e"/>
+  </g>
+  <g>
+    <rect x="948" y="330" width="120" height="12" rx="5" fill="#c08a52"/>
+    <rect x="960" y="340" width="10" height="70" rx="4" fill="#8a5a33"/>
+    <rect x="1046" y="340" width="10" height="70" rx="4" fill="#8a5a33"/>
+    <rect x="966" y="312" width="78" height="18" rx="3" fill="#d97841"/>
+    <rect x="972" y="296" width="66" height="16" rx="3" fill="#668968"/>
+    <rect x="968" y="282" width="72" height="14" rx="3" fill="#e9e1d3"/>
+    <path d="M1050 306h20v24h-20z" fill="#F8F6F0"/>
+    <path d="M1070 312a8 8 0 0 1 0 12" fill="none" stroke="#F8F6F0" stroke-width="4"/>
+  </g>
+</svg>

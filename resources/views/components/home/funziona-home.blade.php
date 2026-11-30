@@ -18,7 +18,7 @@
 
                 <div class="mb-4">
                     <img
-                        src="{{ asset('img/ComeFunziona/Carica.png') }}"
+                        src="{{ asset('img/illustrations/step-pubblica.svg') }}"
                         alt="{{ __('ui.publishAnArticle') }}"
                         class="img-fluid w-100 object-fit-contain how-img"
                     >
@@ -41,7 +41,7 @@
 
                 <div class="mb-4">
                     <img
-                        src="{{ asset('img/ComeFunziona/Contatta.png') }}"
+                        src="{{ asset('img/illustrations/step-contatta.svg') }}"
                         alt="{{ __('ui.contactSeller') }}"
                         class="img-fluid w-100 object-fit-contain how-img"
                     >
@@ -64,7 +64,7 @@
 
                 <div class="mb-4">
                     <img
-                        src="{{ asset('img/ComeFunziona/spedisci.png') }}"
+                        src="{{ asset('img/illustrations/step-concludi.svg') }}"
                         alt="{{ __('ui.shippingOrHandDelivery') }}"
                         class="img-fluid w-100 object-fit-contain how-img"
                     >

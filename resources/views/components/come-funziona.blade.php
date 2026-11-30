@@ -29,7 +29,7 @@
 
                     <div class="col-12 col-lg-5 p-4 p-lg-5 text-center">
                         <img
-                            src="{{ asset('img/ComeFunziona/Carica.png') }}"
+                            src="{{ asset('img/illustrations/step-pubblica.svg') }}"
                             alt=""
                             class="img-fluid object-fit-contain how-img-lg"
                         >
@@ -60,7 +60,7 @@
 
                     <div class="col-12 col-lg-5 order-lg-2 p-4 p-lg-5 text-center">
                         <img
-                            src="{{ asset('img/ComeFunziona/Contatta.png') }}"
+                            src="{{ asset('img/illustrations/step-contatta.svg') }}"
                             alt=""
                             class="img-fluid object-fit-contain how-img-lg"
                         >
@@ -91,7 +91,7 @@
 
                     <div class="col-12 col-lg-5 p-4 p-lg-5 text-center">
                         <img
-                            src="{{ asset('img/ComeFunziona/spedisci.png') }}"
+                            src="{{ asset('img/illustrations/step-concludi.svg') }}"
                             alt=""
                             class="img-fluid object-fit-contain how-img-lg"
                         >
@@ -132,7 +132,7 @@
                 @auth
                     <a
                         href="{{ route('article.create') }}"
-                        class="btn btn-primary rounded-pill px-4 py-2 fw-semibold"
+                        class="btn btn-primary px-4 py-2 fw-semibold"
                     >
                         <i class="fa-solid fa-plus me-2"></i>
                         {{ __('ui.createYourFirstArticle') }}
@@ -141,7 +141,7 @@
 
                 <a
                     href="{{ route('article.index') }}"
-                    class="btn btn-secondary rounded-pill px-4 py-2 fw-semibold"
+                    class="btn btn-secondary px-4 py-2 fw-semibold"
                 >
                     {{ __('ui.exploreArticles') }}
                 </a>
