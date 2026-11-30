@@ -9,8 +9,8 @@ class becomeMailRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'why' => 'required|string',
-            'pastExperience' => 'nullable|string',
+            'why' => 'required|string|max:2000',
+            'pastExperience' => 'nullable|string|max:2000',
             'curriculum' => 'required|mimes:pdf,doc,docx|max:1024',
         ];
     }

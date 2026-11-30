@@ -4,7 +4,6 @@ namespace App\Mail;
 
 use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
@@ -21,14 +20,18 @@ class BecomeRevisor extends Mailable
 
     public ?string $pastExperience;
 
-    public UploadedFile $curriculum;
+    // il CV viaggia dentro la mail in coda, così non resta salvato sul server
+    public string $curriculum;
 
-    public function __construct(User $user, string $why, ?string $pastExperience, UploadedFile $curriculum)
+    public string $curriculumName;
+
+    public function __construct(User $user, string $why, ?string $pastExperience, string $curriculum, string $curriculumName)
     {
         $this->user = $user;
         $this->why = $why;
         $this->pastExperience = $pastExperience;
-        $this->curriculum = $curriculum;
+        $this->curriculum = base64_encode($curriculum);
+        $this->curriculumName = $curriculumName;
     }
 
     /**
@@ -59,9 +62,7 @@ class BecomeRevisor extends Mailable
     public function attachments(): array
     {
         return [
-            Attachment::fromPath($this->curriculum->getRealPath())
-                ->as($this->curriculum->getClientOriginalName())
-                ->withMime($this->curriculum->getClientMimeType()),
+            Attachment::fromData(fn () => base64_decode($this->curriculum), $this->curriculumName),
         ];
     }
 }

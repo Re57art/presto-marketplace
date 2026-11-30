@@ -6,9 +6,11 @@ use App\Http\Requests\becomeMailRequest;
 use App\Mail\BecomeRevisor;
 use App\Models\Article;
 use App\Models\ArticleRevision;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 
 class RevisorController extends Controller
 {
@@ -34,29 +36,29 @@ class RevisorController extends Controller
     public function accept(Article $article)
     {
         if ($this->isOwnArticle($article)) {
-            return redirect()->back()->with('error', "Non puoi approvare l'annuncio ".$article->title.' perché ne sei l\'autore');
+            return redirect()->back()->with('error', __('ui.cannotAcceptOwn', ['title' => $article->title]));
         }
 
         $article->setAccepted(true);
 
-        return redirect()->back()->with('message', "Hai accettato l'articolo ".$article->title);
+        return redirect()->back()->with('message', __('ui.articleAccepted', ['title' => $article->title]));
     }
 
     public function reject(Article $article)
     {
         if ($this->isOwnArticle($article)) {
-            return redirect()->back()->with('error', "Non puoi rifiutare l'annuncio ".$article->title.' perché ne sei l\'autore');
+            return redirect()->back()->with('error', __('ui.cannotRejectOwn', ['title' => $article->title]));
         }
 
         $article->setAccepted(false);
 
-        return redirect()->back()->with('message', "Hai rifiutato l'articolo ".$article->title);
+        return redirect()->back()->with('message', __('ui.articleRejected', ['title' => $article->title]));
     }
 
     public function acceptRevision(Request $request, ArticleRevision $revision)
     {
         if ($this->isOwnRevision($revision)) {
-            return redirect()->back()->with('error', 'Non puoi approvare le modifiche all\'annuncio '.$revision->article->title.' perché ne sei l\'autore');
+            return redirect()->back()->with('error', __('ui.cannotAcceptOwnRevision', ['title' => $revision->article->title]));
         }
 
         if (! $this->tokenMatches($request, $revision)) {
@@ -67,13 +69,13 @@ class RevisorController extends Controller
 
         $revision->approve();
 
-        return redirect()->back()->with('message', 'Hai accettato le modifiche all\'annuncio '.$title);
+        return redirect()->back()->with('message', __('ui.revisionAccepted', ['title' => $title]));
     }
 
     public function rejectRevision(Request $request, ArticleRevision $revision)
     {
         if ($this->isOwnRevision($revision)) {
-            return redirect()->back()->with('error', 'Non puoi rifiutare le modifiche all\'annuncio '.$revision->article->title.' perché ne sei l\'autore');
+            return redirect()->back()->with('error', __('ui.cannotRejectOwnRevision', ['title' => $revision->article->title]));
         }
 
         if (! $this->tokenMatches($request, $revision)) {
@@ -84,7 +86,7 @@ class RevisorController extends Controller
 
         $revision->reject();
 
-        return redirect()->back()->with('message', 'Hai rifiutato le modifiche all\'annuncio '.$title);
+        return redirect()->back()->with('message', __('ui.revisionRejected', ['title' => $title]));
     }
 
     private function restrictionsEnabled(): bool
@@ -120,13 +122,27 @@ class RevisorController extends Controller
 
     public function becomeMail(becomeMailRequest $request)
     {
-        Mail::to('admin@presto.it')->send(new BecomeRevisor(
-            Auth::user(),
-            $request->validated('why'),
-            $request->validated('pastExperience'),
-            $request->file('curriculum'),
-        ));
+        $key = 'revisor-request:'.Auth::id();
 
-        return redirect()->route('homepage')->with('message', 'Richiesta per diventare revisor inviata');
+        if (RateLimiter::tooManyAttempts($key, 3)) {
+            return redirect()->back()->with('error', __('ui.revisorRequestTooMany'));
+        }
+
+        RateLimiter::hit($key, 3600);
+
+        $file = $request->file('curriculum');
+        $admins = User::where('is_admin', true)->pluck('email');
+
+        foreach ($admins->isNotEmpty() ? $admins : [config('mail.admin_address')] as $email) {
+            Mail::to($email)->queue(new BecomeRevisor(
+                Auth::user(),
+                $request->validated('why'),
+                $request->validated('pastExperience'),
+                $file->get(),
+                $file->getClientOriginalName(),
+            ));
+        }
+
+        return redirect()->route('homepage')->with('message', __('ui.revisorRequestSent'));
     }
 }
