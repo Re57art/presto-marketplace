@@ -6,7 +6,6 @@ use App\Models\Category;
 use Illuminate\Console\Events\CommandFinished;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -28,11 +27,13 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
-        /* Rende categories disponibile in tutte le views con la variabile $categories */
-
-        if (Schema::hasTable('categories')) {
-            View::share('categories', Category::orderBy('name')->get());
-        }
+        /* Rende categories disponibile in tutte le views con la variabile $categories.
+           La query parte solo quando una view viene renderizzata, una volta per richiesta. */
+        View::composer('*', function ($view) {
+            if (! $view->offsetExists('categories')) {
+                $view->with('categories', once(fn () => Category::orderBy('name')->get()));
+            }
+        });
 
         /* Quando viene lanciato migrate:fresh o migrate:refresh elimina le immagini orfane in storage. */
         Event::listen(function (CommandFinished $event) {
