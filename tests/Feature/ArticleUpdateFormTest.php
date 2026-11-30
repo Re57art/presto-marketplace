@@ -1,6 +1,6 @@
 <?php
 
-use App\Jobs\GoogleVisionSafeSearch;
+use App\Jobs\AnalyzeImage;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Image;
@@ -70,11 +70,11 @@ it('validates the fields on update', function () {
     $this->actingAs($this->owner);
 
     Livewire::test('article.update', ['article' => $this->article])
-        ->set('price', '-5')
-        ->set('title', str_repeat('a', 101))
-        ->set('category', '999999')
+        ->set('form.price', '-5')
+        ->set('form.title', str_repeat('a', 101))
+        ->set('form.category', '999999')
         ->call('update')
-        ->assertHasErrors(['price' => 'min', 'title' => 'max', 'category' => 'exists']);
+        ->assertHasErrors(['form.price' => 'min', 'form.title' => 'max', 'form.category' => 'exists']);
 });
 
 it('lets the owner update a non accepted article', function () {
@@ -82,9 +82,9 @@ it('lets the owner update a non accepted article', function () {
     $category = Category::factory()->create();
 
     Livewire::test('article.update', ['article' => $this->article])
-        ->set('title', 'Titolo aggiornato')
-        ->set('price', '99.90')
-        ->set('category', (string) $category->id)
+        ->set('form.title', 'Titolo aggiornato')
+        ->set('form.price', '99.90')
+        ->set('form.category', (string) $category->id)
         ->set('temporary_images', [UploadedFile::fake()->image('nuova.jpg')])
         ->call('update')
         ->assertHasNoErrors()
@@ -98,7 +98,7 @@ it('lets the owner update a non accepted article', function () {
         ->and($this->article->is_accepted)->toBeNull()
         ->and($this->article->images()->count())->toBe(2);
 
-    Queue::assertPushed(GoogleVisionSafeSearch::class);
+    Queue::assertPushed(AnalyzeImage::class);
 });
 
 it('keeps other users temporary uploads after saving', function () {

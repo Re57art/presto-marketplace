@@ -1,8 +1,6 @@
 <?php
 
-use App\Jobs\GoogleVisionLabelImage;
-use App\Jobs\GoogleVisionSafeSearch;
-use App\Jobs\RemoveFaces;
+use App\Jobs\AnalyzeImage;
 use App\Jobs\ResizeImage;
 use App\Models\Article;
 use App\Models\Category;
@@ -28,42 +26,42 @@ beforeEach(function () {
 function validCreateForm(Category $category): Testable
 {
     return Livewire::test('article.create')
-        ->set('title', 'Bicicletta da corsa')
-        ->set('description', 'Bicicletta in ottime condizioni, poco usata.')
-        ->set('city', 'Bari')
-        ->set('price', '150.50')
-        ->set('category', (string) $category->id)
+        ->set('form.title', 'Bicicletta da corsa')
+        ->set('form.description', 'Bicicletta in ottime condizioni, poco usata.')
+        ->set('form.city', 'Bari')
+        ->set('form.price', '150.50')
+        ->set('form.category', (string) $category->id)
         ->set('temporary_images', [UploadedFile::fake()->image('foto.jpg')]);
 }
 
 it('rejects a negative price', function () {
     validCreateForm($this->category)
-        ->set('price', '-1')
+        ->set('form.price', '-1')
         ->call('store')
-        ->assertHasErrors(['price' => 'min']);
+        ->assertHasErrors(['form.price' => 'min']);
 
     expect(Article::count())->toBe(0);
 });
 
 it('rejects a price that does not fit the decimal column', function () {
     validCreateForm($this->category)
-        ->set('price', '1000000')
+        ->set('form.price', '1000000')
         ->call('store')
-        ->assertHasErrors(['price' => 'max']);
+        ->assertHasErrors(['form.price' => 'max']);
 });
 
 it('rejects a title that is too long', function () {
     validCreateForm($this->category)
-        ->set('title', str_repeat('a', 101))
+        ->set('form.title', str_repeat('a', 101))
         ->call('store')
-        ->assertHasErrors(['title' => 'max']);
+        ->assertHasErrors(['form.title' => 'max']);
 });
 
 it('rejects a category that does not exist', function () {
     validCreateForm($this->category)
-        ->set('category', '999999')
+        ->set('form.category', '999999')
         ->call('store')
-        ->assertHasErrors(['category' => 'exists']);
+        ->assertHasErrors(['form.category' => 'exists']);
 });
 
 it('requires at least one image', function () {
@@ -96,11 +94,7 @@ it('stores the article for the logged user and dispatches the vision chain', fun
 
     Storage::disk('public')->assertExists($article->images()->first()->path);
 
-    Queue::assertPushedWithChain(GoogleVisionSafeSearch::class, [
-        GoogleVisionLabelImage::class,
-        RemoveFaces::class,
-        ResizeImage::class,
-    ]);
+    Queue::assertPushedWithChain(AnalyzeImage::class, [ResizeImage::class]);
 });
 
 it('cannot be tricked into setting the article from the client', function () {
