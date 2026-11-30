@@ -1,19 +1,11 @@
 @props(['article'])
 
 @if($article->is_accepted === null)
-    <div class="card-header d-flex justify-content-center border-0">
-        <p class="bg-info-subtle px-3 py-2 mb-0 rounded-2">{{ __('ui.listingUnderReview')}}</p>
-    </div>
+    <span class="badge rounded-pill text-bg-info">{{ __('ui.listingUnderReview')}}</span>
 @elseif($article->is_accepted === false)
-    <div class="card-header d-flex justify-content-center border-0">
-        <p class="bg-primary-subtle px-3 py-2 mb-0 rounded-2">{{ __('ui.listingRejected')}}</p>
-    </div>
+    <span class="badge rounded-pill text-bg-danger">{{ __('ui.listingRejected')}}</span>
 @elseif($article->hasPendingRevision())
-    <div class="card-header d-flex justify-content-center border-0">
-        <p class="bg-warning-subtle px-3 py-2 mb-0 rounded-2">{{ __('ui.onlinePendingReviewEdit')}}</p>
-    </div>
+    <span class="badge rounded-pill text-bg-warning">{{ __('ui.onlinePendingReviewEdit')}}</span>
 @else
-    <div class="card-header d-flex justify-content-center border-0">
-        <p class="bg-success-subtle px-3 py-2 mb-0 rounded-2"> {{ __('ui.listingOnline')}}</p>
-    </div>
+    <span class="badge rounded-pill text-bg-success">{{ __('ui.listingOnline')}}</span>
 @endif

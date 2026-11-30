@@ -27,7 +27,7 @@
                         <div>
                             <x-ui.form-field type="file" label="{{ __('ui.becomeRevisorCv') }}" name="curriculum"
                                           accept="application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
-                            <p class="small opacity-50 ps-1">{{ __('ui.becomeRevisorCvHint') }}</p>
+                            <p class="small text-body-secondary ps-1">{{ __('ui.becomeRevisorCvHint') }}</p>
                         </div>
                         <div class="mt-3">
                             <button type="submit" id="become-revisor-submit" class="btn btn-primary btn-orange-accedi">{{ __('ui.sendRequest') }}</button>

@@ -2,6 +2,7 @@
 
 use App\Models\Article;
 use App\Models\User;
+use Illuminate\Support\Facades\Storage;
 
 test('a pending article is hidden from other users', function () {
     $article = Article::factory()->create();
@@ -48,4 +49,16 @@ test('unverified users cannot publish or edit', function () {
 
 test('the verify email page renders', function () {
     $this->actingAs(User::factory()->unverified()->create())->get(route('verification.notice'))->assertOk();
+});
+
+test('a card shows a processing placeholder until the resized image exists', function () {
+    Storage::fake('public');
+    $article = Article::factory()->accepted()->create();
+    $image = $article->images()->create(['path' => "articles/{$article->id}/photo.jpg"]);
+
+    $this->get(route('article.index'))->assertSee('spinner-border', false)->assertDontSee($image->getUrl(400, 300), false);
+
+    Storage::disk('public')->put("articles/{$article->id}/crop_400x300_photo.jpg", 'x');
+
+    $this->get(route('article.index'))->assertSee($image->getUrl(400, 300), false);
 });

@@ -1,7 +1,17 @@
 <x-layouts.app>
     <div class="container">
-        <div class="my-5 text-center">
-            <h1>{{ __('ui.revisorDashboard') }}</h1>
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 my-5">
+            <h1 class="mb-0">{{ __('ui.revisorDashboard') }}</h1>
+            <ul class="list-inline mb-0" aria-label="{{ __('ui.reviewQueue') }}">
+                <li class="list-inline-item">
+                    <span class="badge rounded-pill text-bg-primary fs-6">{{ $pendingArticles }}</span>
+                    {{ trans_choice('ui.queueNewListings', $pendingArticles) }}
+                </li>
+                <li class="list-inline-item ms-3">
+                    <span class="badge rounded-pill text-bg-warning fs-6">{{ $pendingRevisions }}</span>
+                    {{ trans_choice('ui.queueEdits', $pendingRevisions) }}
+                </li>
+            </ul>
         </div>
 
         @if($article_to_check)

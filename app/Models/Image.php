@@ -46,6 +46,11 @@ class Image extends Model
         $this->delete();
     }
 
+    public function hasCrop(int $w, int $h): bool
+    {
+        return Storage::disk('public')->exists(dirname($this->path)."/crop_{$w}x{$h}_".basename($this->path));
+    }
+
     public function getUrl($w = null, $h = null)
     {
         return self::getUrlByFilePath($this->path, $w, $h);

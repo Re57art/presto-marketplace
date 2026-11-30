@@ -58,7 +58,7 @@
                 </a>
             </li>
             <li>
-                <a class="dropdown-item dropdown-style" href="#">
+                <a class="dropdown-item dropdown-style" href="{{ route('settings') }}">
                     <i class="fa-solid fa-gear me-2"></i> {{ __('ui.settings') }}
                 </a>
             </li>
@@ -113,7 +113,7 @@
 
     <hr class="my-3">
 
-    <h6 class="text-body text-uppercase small fw-semibold mb-2"> {{ __('ui.profile')}} </h6>
+    <h6 class="text-body small fw-semibold mb-2"> {{ __('ui.profile')}} </h6>
     <ul class="navbar-nav">
         <li class="nav-item">
             <a class="nav-link" href="{{ route('article.myArticles') }}">
@@ -126,7 +126,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('settings') }}">
                 <i class="fa-solid fa-gear me-2"></i> {{ __('ui.settings') }}
             </a>
         </li>

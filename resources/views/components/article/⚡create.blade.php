@@ -133,7 +133,7 @@ new class extends Component {
                             @if (!count($images))
                                 <i class="fa-regular fa-images upload-icon"></i>
                                 <span class="d-block mt-3">{{ __('ui.uploadDrag') }}</span>
-                                <span class="d-block mt-1 small opacity-75">{{ __('ui.uploadMaxSize') }}</span>
+                                <span class="d-block mt-1 small">{{ __('ui.uploadMaxSize') }}</span>
                             @endif
                         </label>
 

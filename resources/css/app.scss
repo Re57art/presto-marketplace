@@ -1,11 +1,13 @@
 @import "bootstrap/scss/functions";
 
-$primary: #d97841;
-$secondary: #668968;
+// tonalità più scure del brand (#d97841, #668968): il testo su bianco deve arrivare a 4.5:1 (WCAG AA)
+$primary: #b25724;
+$secondary: #59785b;
 $secondary-bg-subtle: #e2e3e5;
 $body-color: #56514b;
 $body-tertiary-bg: #F8F6F0;
 $emphasis-color: #56514b;
+$body-secondary-color: #635d57;
 $font-family-base: 'Manrope', sans-serif;
 $headings-font-family: 'DM Serif Display', serif;
 $navbar-brand-font-size: 2rem;

@@ -250,3 +250,19 @@ test('toBeRevisedCount counts pending articles and revisions excluding own ones'
 
     expect(Article::toBeRevisedCount())->toBe(5);
 });
+
+test('the dashboard shows how many listings and edits are waiting', function () {
+    config()->set('app.revisor_restrictions', true);
+    $revisor = User::factory()->create(['is_revisor' => true]);
+    Article::factory()->count(2)->create();
+    $accepted = Article::factory()->accepted()->create();
+    $accepted->revision()->create([
+        'title' => 'Titolo modificato', 'city' => 'Roma', 'description' => 'Descrizione modificata',
+        'price' => 10, 'category_id' => $accepted->category_id, 'delivery_shipping' => false, 'token' => 'x',
+    ]);
+
+    $this->actingAs($revisor)->get(route('revisor.index'))
+        ->assertOk()
+        ->assertViewHas('pendingArticles', 2)
+        ->assertViewHas('pendingRevisions', 1);
+});

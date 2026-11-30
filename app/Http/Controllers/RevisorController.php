@@ -32,7 +32,16 @@ class RevisorController extends Controller
                 ->oldest('id')
                 ->first();
 
-        return view('revisor.index', compact('article_to_check', 'revision_to_check'));
+        $pendingArticles = Article::whereNull('is_accepted')
+            ->when($this->restrictionsEnabled(), fn ($query) => $query->where('user_id', '!=', auth()->id()))
+            ->count();
+
+        $pendingRevisions = ArticleRevision::when($this->restrictionsEnabled(), fn ($query) => $query->whereHas(
+            'article',
+            fn ($article) => $article->where('user_id', '!=', auth()->id()),
+        ))->count();
+
+        return view('revisor.index', compact('article_to_check', 'revision_to_check', 'pendingArticles', 'pendingRevisions'));
     }
 
     public function accept(Article $article)

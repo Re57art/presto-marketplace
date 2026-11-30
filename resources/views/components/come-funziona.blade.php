@@ -30,6 +30,7 @@
                     <div class="col-12 col-lg-5 p-4 p-lg-5 text-center">
                         <img
                             src="{{ asset('img/ComeFunziona/Carica.png') }}"
+                            alt=""
                             class="img-fluid object-fit-contain how-img-lg"
                         >
                     </div>
@@ -60,6 +61,7 @@
                     <div class="col-12 col-lg-5 order-lg-2 p-4 p-lg-5 text-center">
                         <img
                             src="{{ asset('img/ComeFunziona/Contatta.png') }}"
+                            alt=""
                             class="img-fluid object-fit-contain how-img-lg"
                         >
                     </div>
@@ -90,6 +92,7 @@
                     <div class="col-12 col-lg-5 p-4 p-lg-5 text-center">
                         <img
                             src="{{ asset('img/ComeFunziona/spedisci.png') }}"
+                            alt=""
                             class="img-fluid object-fit-contain how-img-lg"
                         >
                     </div>

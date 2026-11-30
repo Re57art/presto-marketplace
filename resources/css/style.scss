@@ -18,8 +18,8 @@
   --lightgrey: #dad7ce;
 
   /* hover */
-  --hover-orange: #c26a38;
-  --hover-green: #5f8061;
+  --hover-orange: #9d4d1f;
+  --hover-green: #4e6950;
 
 }
 
@@ -62,6 +62,19 @@
   --bs-btn-active-color: var(--white);
 }
 
+
+.card-login,
+.article-card {
+  // sul beige l'arancio e il verde del tema non bastano per il 4.5:1
+  --bs-link-color-rgb: 157, 77, 31;
+  --bs-link-hover-color-rgb: 125, 61, 25;
+  --bs-primary-rgb: 157, 77, 31;
+
+  .btn-outline-primary {
+    --bs-btn-color: var(--hover-orange);
+    --bs-btn-border-color: var(--hover-orange);
+  }
+}
 
 .card-login {
   background-color: var(--lightbeige);
@@ -302,7 +315,7 @@ footer {
 .favorite-button-aside--inactive:hover,
 .favorite-button-aside--inactive:focus {
   background-color: var(--reflectivewhite) !important;
-  color: var(--stonegreen) !important;
+  color: var(--hover-green) !important;
   border: 1px solid var(--reflectivewhite) !important;
 }
 

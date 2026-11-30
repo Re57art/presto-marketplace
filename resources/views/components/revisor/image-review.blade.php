@@ -3,12 +3,12 @@
 <div class="d-flex flex-column gap-4">
     @forelse($images as $key => $image)
         <div class="revisor-card rounded-4 shadow-sm p-3 p-md-4">
-            <p class="small text-uppercase fw-bold mb-2">
+            <p class="small fw-bold mb-2">
                 {{ __('ui.imageCount', ['number' => $key + 1, 'total' => $images->count()]) }}
             </p>
 
             <div class="ratio ratio-4x3 rounded-3 overflow-hidden bg-body-secondary">
-                <img src="{{ $image->getUrl(400, 300) }}" class="object-fit-contain w-100 h-100"
+                <img src="{{ $image->getUrl() }}" class="object-fit-contain w-100 h-100"
                      alt="{{ __('ui.imageAlt', ['number' => $key + 1, 'title' => $title]) }}">
             </div>
 

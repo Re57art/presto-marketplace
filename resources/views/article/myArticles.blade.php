@@ -1,7 +1,7 @@
 <x-layouts.app>
     <div class="container my-5">
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <h1>{{ __('ui.myListings') }}</h1>
                 <p class=" mb-0">
@@ -9,8 +9,8 @@
                 </p>
             </div>
 
-            <a href="{{ route('article.create') }}" class="btn btn-primary rounded-pill px-4">
-                + {{ __('ui.newListing') }}
+            <a href="{{ route('article.create') }}" class="btn btn-primary">
+                <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>{{ __('ui.newListing') }}
             </a>
         </div>
 
