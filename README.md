@@ -112,7 +112,7 @@ Users apply with a short motivation and their CV. Admins receive an email with a
 Requirements: PHP 8.4+, Composer, Node.js, MySQL.
 
 ```bash
-git clone <this repository> presto && cd presto
+git clone https://github.com/Re57art/presto-marketplace.git presto && cd presto
 composer install
 npm install && npm run build
 cp .env.example .env
