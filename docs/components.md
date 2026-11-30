@@ -159,7 +159,7 @@ secondarie come cambiare lingua.
 
 ## `x-navbar.search-bar`
 
-Barra di ricerca con campi _(ancora non funzionante)_. I campi sono il termine di query, un dropdown per le categorie (
+Barra di ricerca con campi. I campi sono il termine di query, un dropdown per le categorie (
 vedi [`x-navbar.category-options`](#x-navbarcategory-options)) e la città dell'annuncio.
 
 `resources/views/components/navbar/search-bar.blade.php`
