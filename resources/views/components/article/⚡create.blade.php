@@ -3,10 +3,11 @@
 use App\Jobs\GoogleVisionLabelImage;
 use App\Models\Article;
 use Livewire\Component;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
-use Illuminate\Support\Facades\File;
 use App\Jobs\ResizeImage;
 use App\Jobs\GoogleVisionSafeSearch;
 use App\Jobs\RemoveFaces;
@@ -16,29 +17,31 @@ new class extends Component {
     use WithFileUploads;
 
 
-    #[Validate('required|min:5')]
+    #[Validate('required|string|min:5|max:100')]
     public string $title;
 
-    #[Validate('required|min:10')]
+    #[Validate('required|string|min:10|max:2000')]
     public string $description;
 
-    #[Validate('required|min:2')]
+    #[Validate('required|string|min:2|max:100')]
     public string $city;
 
-    #[Validate('required|numeric')]
+    #[Validate('required|numeric|min:0|max:999999.99')]
     public $price;
 
-    #[Validate('required')]
+    #[Validate('required|integer|exists:categories,id')]
     public string $category = '';
 
     public bool $delivery_shipping = false;
 
     #[Validate('required|array|min:1|max:6')]
+    #[Validate(['images.*' => 'image|max:2048'])]
     public array $images = [];
 
     #[Validate('nullable|array')]
     public array $temporary_images = [];
 
+    #[Locked]
     public Article $article;
 
     public function updatedTemporaryImages(): void
@@ -57,6 +60,10 @@ new class extends Component {
     public function removeImage($index): void
     {
         if (in_array($index, array_keys($this->images))) {
+            if ($this->images[$index] instanceof TemporaryUploadedFile) {
+                $this->images[$index]->delete();
+            }
+
             unset($this->images[$index]);
         }
     }
@@ -72,7 +79,7 @@ new class extends Component {
             'price' => $this->price,
             'delivery_shipping' => $this->delivery_shipping,
             'category_id' => $this->category,
-            'user_id' => Auth::user()->id,
+            'user_id' => Auth::id(),
         ]);
 
         if (count($this->images) > 0) {
@@ -86,8 +93,11 @@ new class extends Component {
                     new RemoveFaces($newImage->id),
                     new ResizeImage($newImage->path, 400, 300),
                 ])->dispatch($newImage->id);
+
+                $image->delete();
             }
-            File::deleteDirectory(storage_path('app/livewire-tmp'));
+
+            $this->images = [];
         }
 
         redirect()->route('homepage')->with('success', __('ui.formSuccess'));
@@ -112,7 +122,7 @@ new class extends Component {
                 <!-- titolo -->
 
                 <label for="title" class="form-label">{{ __('ui.formTitle') }}</label>
-                <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title"
+                <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title" maxlength="100"
                        placeholder="{{ __('ui.formTitlePlaceholder') }}"
                        wire:model.blur="title">
                 <x-ui.input-error field="title"/>
@@ -136,21 +146,21 @@ new class extends Component {
 
                 <label for="description" class="form-label mt-3">{{ __('ui.formDescription') }}</label>
                 <textarea class="form-control @error('description') is-invalid @enderror" id="description"
-                          name="description" rows="5"
+                          name="description" rows="5" maxlength="2000"
                           placeholder="{{ __('ui.formDescriptionPlaceholder') }}"
                           wire:model.blur="description"></textarea>
                 <x-ui.input-error field="description"/>
 
 
                 <label for="price" class="form-label mt-3">{{ __('ui.formPrice') }}</label>
-                <input type="number" min="0" step="any" class="form-control @error('price') is-invalid @enderror"
+                <input type="number" min="0" max="999999.99" step="any" class="form-control @error('price') is-invalid @enderror"
                        id="price" name="price"
                        placeholder="{{ __('ui.formPricePlaceholder') }}"
                        wire:model.blur="price">
                 <x-ui.input-error field="price"/>
 
                 <label for="city" class="form-label mt-3">{{ __('ui.formCity') }}</label>
-                <input type="text" class="form-control @error('city') is-invalid @enderror" id="city" name="city"
+                <input type="text" class="form-control @error('city') is-invalid @enderror" id="city" name="city" maxlength="100"
                        placeholder="{{ __('ui.formCityPlaceholder') }}"
                        wire:model.blur="city">
                 <x-ui.input-error field="city"/>
