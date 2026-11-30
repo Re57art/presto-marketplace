@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /*
@@ -16,6 +17,11 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
+    ->beforeEach(function () {
+        // i test cancellano annunci con gli stessi id del database locale: mai toccare i file veri
+        Storage::fake('public');
+        Storage::fake('local');
+    })
     ->in('Feature');
 
 /*

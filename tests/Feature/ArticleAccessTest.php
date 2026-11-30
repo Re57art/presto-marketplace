@@ -51,14 +51,14 @@ test('the verify email page renders', function () {
     $this->actingAs(User::factory()->unverified()->create())->get(route('verification.notice'))->assertOk();
 });
 
-test('a card shows a processing placeholder until the resized image exists', function () {
-    Storage::fake('public');
+test('a card falls back to the original photo until the resized one exists', function () {
+    Illuminate\Support\Facades\Storage::fake('public');
     $article = Article::factory()->accepted()->create();
     $image = $article->images()->create(['path' => "articles/{$article->id}/photo.jpg"]);
 
-    $this->get(route('article.index'))->assertSee('spinner-border', false)->assertDontSee($image->getUrl(400, 300), false);
+    $this->get(route('article.index'))->assertSee($image->getUrl(), false)->assertDontSee($image->getUrl(400, 300), false);
 
-    Storage::disk('public')->put("articles/{$article->id}/crop_400x300_photo.jpg", 'x');
+    Illuminate\Support\Facades\Storage::disk('public')->put("articles/{$article->id}/crop_400x300_photo.jpg", 'x');
 
     $this->get(route('article.index'))->assertSee($image->getUrl(400, 300), false);
 });
