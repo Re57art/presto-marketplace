@@ -1,4 +1,7 @@
-@php use App\Models\Article; @endphp
+@php
+    use App\Models\Article;
+    $toBeRevised = auth()->user()->is_revisor ? Article::toBeRevisedCount() : 0;
+@endphp
 {{-- desktop --}}
 <ul class="navbar-nav d-none d-lg-flex align-items-lg-center">
 
@@ -64,9 +67,9 @@
                     <a class="dropdown-item dropdown-style d-flex align-items-center"
                        href="{{ route('revisor.index') }}">
                         <i class="fa-solid fa-user-check me-2"></i> {{ __('ui.reviews') }}
-                        @if(Article::toBeRevisedCount())
+                        @if($toBeRevised)
                             <span class="small badge rounded-pill bg-danger text-white ms-1">
-                            {{ Article::toBeRevisedCount() }}
+                            {{ $toBeRevised }}
                         </span>
                         @endif
                     </a>
@@ -131,9 +134,9 @@
             <li class="nav-item">
                 <a class="nav-link d-flex align-items-center" href="{{ route('revisor.index') }}">
                     <i class="fa-solid fa-user-check me-2"></i> {{ __('ui.reviews') }}
-                    @if(Article::toBeRevisedCount())
+                    @if($toBeRevised)
                         <span class="small badge rounded-pill bg-danger text-white ms-1">
-                            {{ Article::toBeRevisedCount() }}
+                            {{ $toBeRevised }}
                         </span>
                     @endif
                 </a>

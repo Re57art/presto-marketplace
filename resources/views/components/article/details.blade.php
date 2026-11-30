@@ -26,5 +26,5 @@
             </p>
         @endif
 
-        <p class="fw-bold text-primary fs-4 mt-3">{{ $article->price }} €</p>
+        <p class="fw-bold text-primary fs-4 mt-3">{{ number_format($article->price, 2, ',', '.') }} €</p>
     </div>

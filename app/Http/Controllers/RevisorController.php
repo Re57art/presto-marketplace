@@ -18,6 +18,7 @@ class RevisorController extends Controller
     {
         $article_to_check = Article::whereNull('is_accepted')
             ->when($this->restrictionsEnabled(), fn ($query) => $query->where('user_id', '!=', auth()->id()))
+            ->oldest('id')
             ->first();
 
         /* Prima si smaltiscono i nuovi annunci, poi le modifiche a quelli già online. */
@@ -28,6 +29,7 @@ class RevisorController extends Controller
                     'article',
                     fn ($article) => $article->where('user_id', '!=', auth()->id()),
                 ))
+                ->oldest('id')
                 ->first();
 
         return view('revisor.index', compact('article_to_check', 'revision_to_check'));
