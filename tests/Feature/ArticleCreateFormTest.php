@@ -94,7 +94,7 @@ it('stores the article for the logged user and dispatches the vision chain', fun
 
     Storage::disk('public')->assertExists($article->images()->first()->path);
 
-    Queue::assertPushedWithChain(AnalyzeImage::class, [ResizeImage::class]);
+    Queue::assertPushedWithChain(AnalyzeImage::class, [ResizeImage::class, ResizeImage::class]);
 });
 
 it('cannot be tricked into setting the article from the client', function () {

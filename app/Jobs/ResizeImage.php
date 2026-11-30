@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Image\Enums\AlignPosition;
 use Spatie\Image\Enums\Fit;
 use Spatie\Image\Enums\ImageDriver;
@@ -41,8 +42,8 @@ class ResizeImage implements ShouldQueue
     {
         $w = $this->w;
         $h = $this->h;
-        $srcPath = storage_path().'/app/public/'.$this->path.'/'.$this->fileName;
-        $destPath = storage_path().'/app/public/'.$this->path."/crop_{$w}x{$h}_".$this->fileName;
+        $srcPath = Storage::disk('public')->path($this->path.'/'.$this->fileName);
+        $destPath = Storage::disk('public')->path($this->path."/crop_{$w}x{$h}_".$this->fileName);
 
         $canvas = Image::useImageDriver(ImageDriver::Gd)->load($srcPath)
             ->background('#dad7ce')
@@ -63,8 +64,10 @@ class ResizeImage implements ShouldQueue
                 paddingX: 3,
                 paddingY: 3,
                 paddingUnit: Unit::Percent,
-                width: 80,
-                height: 80
+                width: 34,
+                widthUnit: Unit::Percent,
+                height: 20,
+                heightUnit: Unit::Percent
             );
         }
 

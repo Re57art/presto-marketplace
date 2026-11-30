@@ -7,7 +7,7 @@
         <div class="carousel-inner rounded-3 border bg-body-tertiary">
             @foreach($article->images as $image)
                 <div class="carousel-item ratio ratio-4x3 @if($loop->first) active @endif">
-                    <img src="{{ $image->getUrl() }}" class="d-block w-100 h-100 object-fit-contain"
+                    <img src="{{ $image->hasCrop(1200, 900) ? $image->getUrl(1200, 900) : $image->getUrl() }}" class="d-block w-100 h-100 object-fit-contain"
                          alt="{{ __('ui.imageAlt', ['number' => $loop->iteration, 'title' => $article->title]) }}">
                 </div>
             @endforeach

@@ -25,11 +25,38 @@ class Image extends Model
         'racy' => Likelihood::class,
     ];
 
+    public function markAnalysisUnavailable(): void
+    {
+        $this->forceFill([
+            'labels' => [],
+            'adult' => Likelihood::Unknown,
+            'spoof' => Likelihood::Unknown,
+            'medical' => Likelihood::Unknown,
+            'violence' => Likelihood::Unknown,
+            'racy' => Likelihood::Unknown,
+        ])->save();
+    }
+
+    public function analysisUnavailable(): bool
+    {
+        return $this->labels === [] && $this->adult === Likelihood::Unknown && $this->racy === Likelihood::Unknown;
+    }
+
+    /** @return list<string> */
+    public function flaggedSafeSearch(): array
+    {
+        return array_values(array_filter(
+            ['adult', 'violence', 'spoof', 'racy', 'medical'],
+            fn (string $check) => $this->{$check}?->value >= Likelihood::Possible->value,
+        ));
+    }
+
     public function process(): void
     {
         Bus::chain([
             new AnalyzeImage($this->id),
             new ResizeImage($this->path, 400, 300),
+            new ResizeImage($this->path, 1200, 900),
         ])->dispatch();
     }
 
@@ -42,6 +69,7 @@ class Image extends Model
     {
         Storage::disk('public')->delete($this->path);
         Storage::disk('public')->delete(dirname($this->path).'/crop_400x300_'.basename($this->path));
+        Storage::disk('public')->delete(dirname($this->path).'/crop_1200x900_'.basename($this->path));
 
         $this->delete();
     }

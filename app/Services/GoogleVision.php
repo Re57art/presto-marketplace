@@ -2,12 +2,16 @@
 
 namespace App\Services;
 
+use App\Exceptions\VisionUnavailableException;
+use Google\ApiCore\ApiException;
+use Google\ApiCore\ApiStatus;
 use Google\Cloud\Vision\V1\AnnotateImageRequest;
 use Google\Cloud\Vision\V1\BatchAnnotateImagesRequest;
 use Google\Cloud\Vision\V1\Client\ImageAnnotatorClient;
 use Google\Cloud\Vision\V1\Feature;
 use Google\Cloud\Vision\V1\Feature\Type;
 use Google\Cloud\Vision\V1\Image as VisionImage;
+use GuzzleHttp\Exception\ClientException;
 
 class GoogleVision
 {
@@ -18,9 +22,13 @@ class GoogleVision
      */
     public function analyze(string $contents): array
     {
-        $client = new ImageAnnotatorClient([
-            'credentials' => config('services.google_vision.credentials'),
-        ]);
+        $credentials = config('services.google_vision.credentials');
+
+        if (! is_string($credentials) || ! is_file($credentials)) {
+            throw new VisionUnavailableException('Google Vision credentials file not found.');
+        }
+
+        $client = new ImageAnnotatorClient(['credentials' => $credentials]);
 
         $request = (new AnnotateImageRequest)
             ->setImage(new VisionImage(['content' => $contents]))
@@ -31,6 +39,16 @@ class GoogleVision
 
         try {
             $response = $client->batchAnnotateImages((new BatchAnnotateImagesRequest)->setRequests([$request]))->getResponses()[0];
+        } catch (ApiException $e) {
+            if (in_array($e->getStatus(), [ApiStatus::UNAUTHENTICATED, ApiStatus::PERMISSION_DENIED], true)) {
+                throw new VisionUnavailableException($e->getMessage(), previous: $e);
+            }
+            throw $e;
+        } catch (ClientException $e) {
+            if (str_contains((string) $e->getResponse()->getBody(), 'invalid_grant')) {
+                throw new VisionUnavailableException($e->getMessage(), previous: $e);
+            }
+            throw $e;
         } finally {
             $client->close();
         }
