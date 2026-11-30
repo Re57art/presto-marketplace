@@ -26,7 +26,7 @@
             {{ __('ui.profile')}} {{ auth()->user()->name }}
             {{--
                         @if(\App\Models\Article::toBeRevisedCount() > 0)
-                            <span class="position-absolute top-0 start-100 badge translate-middle rounded-pill bg-danger text-white">
+                            <span class="position-absolute top-0 start-100 badge translate-middle bg-danger text-white">
 
                             </span>
                         @endif
@@ -68,7 +68,7 @@
                        href="{{ route('revisor.index') }}">
                         <i class="fa-solid fa-user-check me-2"></i> {{ __('ui.reviews') }}
                         @if($toBeRevised)
-                            <span class="small badge rounded-pill bg-danger text-white ms-1">
+                            <span class="small badge bg-danger text-white ms-1">
                             {{ $toBeRevised }}
                         </span>
                         @endif
@@ -135,7 +135,7 @@
                 <a class="nav-link d-flex align-items-center" href="{{ route('revisor.index') }}">
                     <i class="fa-solid fa-user-check me-2"></i> {{ __('ui.reviews') }}
                     @if($toBeRevised)
-                        <span class="small badge rounded-pill bg-danger text-white ms-1">
+                        <span class="small badge bg-danger text-white ms-1">
                             {{ $toBeRevised }}
                         </span>
                     @endif

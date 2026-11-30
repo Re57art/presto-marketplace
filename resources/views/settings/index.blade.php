@@ -30,7 +30,7 @@
                     <div class="alert alert-success" role="status">{{ $statusMessage }}</div>
                 @endif
 
-                <section class="card-login rounded-5 shadow p-4 p-md-5 mt-4" aria-labelledby="profile-heading">
+                <section class="card-login rounded-5 p-4 p-md-5 mt-4" aria-labelledby="profile-heading">
                     <h2 id="profile-heading" class="h4 text-secondary">{{ __('ui.profileInformation') }}</h2>
                     <p class="text-body-secondary">{{ __('ui.profileInformationText') }}</p>
 
@@ -54,7 +54,7 @@
                     </form>
                 </section>
 
-                <section class="card-login rounded-5 shadow p-4 p-md-5 mt-4" aria-labelledby="password-heading">
+                <section class="card-login rounded-5 p-4 p-md-5 mt-4" aria-labelledby="password-heading">
                     <h2 id="password-heading" class="h4 text-secondary">{{ __('ui.updatePassword') }}</h2>
                     <p class="text-body-secondary">{{ __('ui.updatePasswordText') }}</p>
 
@@ -78,15 +78,15 @@
                     </form>
                 </section>
 
-                <section class="card-login rounded-5 shadow p-4 p-md-5 mt-4" aria-labelledby="two-factor-heading">
+                <section class="card-login rounded-5 p-4 p-md-5 mt-4" aria-labelledby="two-factor-heading">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <h2 id="two-factor-heading" class="h4 text-secondary mb-0">{{ __('ui.twoFactor') }}</h2>
                         @if($twoFactorActive)
-                            <span class="badge rounded-pill text-bg-secondary">
+                            <span class="small fw-semibold text-success-emphasis">
                                 <i class="fa-solid fa-shield-halved me-1" aria-hidden="true"></i>{{ __('ui.active') }}
                             </span>
                         @else
-                            <span class="badge rounded-pill text-bg-light border">{{ __('ui.inactive') }}</span>
+                            <span class="small text-body-secondary">{{ __('ui.inactive') }}</span>
                         @endif
                     </div>
                     <p class="text-body-secondary mt-2">{{ __('ui.twoFactorText') }}</p>

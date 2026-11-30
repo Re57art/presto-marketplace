@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('ui.confirmRevisorTitle')">
     <div class="container">
         <div class="row">
-            <div class="col-lg-6 my-5 mx-auto card-login rounded shadow p-5">
+            <div class="col-lg-6 my-5 mx-auto card-login rounded p-5">
                 <h1 class="text-secondary">{{ __('ui.confirmRevisorTitle') }}</h1>
 
                 @if($user->is_revisor)

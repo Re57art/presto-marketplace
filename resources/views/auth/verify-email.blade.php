@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('ui.verifyEmailTitle')">
     <div class="container">
         <div class="row">
-            <div class="col-lg-6 my-5 mx-auto card-login rounded shadow p-5">
+            <div class="col-lg-6 my-5 mx-auto card-login rounded p-5">
                 <h1 class="text-secondary">{{ __('ui.verifyEmailTitle') }}</h1>
 
                 <p class="lead mt-4">{{ __('ui.verifyEmailText') }}</p>

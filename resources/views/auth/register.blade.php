@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('ui.Register')">
     <div class="container">
         <div class="row">
-            <div class="col-lg-6 my-5 mx-auto card-login rounded shadow p-5">
+            <div class="col-lg-6 my-5 mx-auto card-login rounded p-5">
                 <h1 class="text-secondary">{{ __('ui.Register') }}</h1>
                 <p class="lead">{{ __('ui.EnterYourDetails') }}</p>
 

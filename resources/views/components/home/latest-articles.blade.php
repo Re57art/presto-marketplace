@@ -1,4 +1,4 @@
-<section class="container py-4 my-5">
+<section class="container py-4 my-4">
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
         <div>
             <h2 class="mb-1">{{ __('ui.latestArticles') }}</h2>
@@ -8,7 +8,7 @@
     </div>
 
     @if($articles->isNotEmpty())
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 gx-3 gx-lg-4 gy-4 gy-lg-5">
             @foreach($articles as $article)
                 <div class="col">
                     <x-article.card :article="$article" fluid/>

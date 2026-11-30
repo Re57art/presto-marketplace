@@ -3,7 +3,7 @@
 {{-- Ricerca --}}
 @if ($show)
 
-    <div id="search-extension" class="bg-body-tertiary">
+    <div id="search-extension" class="bg-body border-bottom">
 
         <div id="search-sentinel"></div>
 

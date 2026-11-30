@@ -3,13 +3,19 @@
 // tonalità più scure del brand (#d97841, #668968): il testo su bianco deve arrivare a 4.5:1 (WCAG AA)
 $primary: #b25724;
 $secondary: #59785b;
-$secondary-bg-subtle: #e2e3e5;
+$secondary-bg-subtle: #e3ebe2;
 $body-color: #56514b;
 $body-tertiary-bg: #F8F6F0;
+$border-color: #e4dfd6;
 $emphasis-color: #56514b;
 $body-secondary-color: #635d57;
 $font-family-base: 'Manrope', sans-serif;
-$headings-font-family: 'DM Serif Display', serif;
+$headings-font-family: $font-family-base;
+$headings-font-weight: 700;
+$border-radius-lg: .5rem;
+$border-radius-xl: .5rem;
+$border-radius-xxl: .5rem;
+$box-shadow: 0 .25rem .75rem rgba(86, 81, 75, .08);
 $navbar-brand-font-size: 2rem;
 
 @import "bootstrap/scss/bootstrap";

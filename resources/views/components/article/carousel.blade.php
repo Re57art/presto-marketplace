@@ -2,21 +2,9 @@
 
 @if($article->images->count())
 
-    <div id="{{ $carouselId }}" class="carousel slide w-100">
+    <div id="{{ $carouselId }}" class="carousel slide">
 
-        @if($article->images->count() > 1)
-            <div class="carousel-indicators">
-                @foreach($article->images as $image)
-                    <button type="button" data-bs-target="#{{ $carouselId }}"
-                            data-bs-slide-to="{{ $loop->index }}"
-                            aria-label="{{ __('ui.imageAlt', ['number' => $loop->iteration, 'title' => $article->title]) }}"
-                            @if($loop->first) class="active" aria-current="true" @endif>
-                    </button>
-                @endforeach
-            </div>
-        @endif
-
-        <div class="carousel-inner rounded-4 overflow-hidden bg-white">
+        <div class="carousel-inner rounded-3 border bg-body-tertiary">
             @foreach($article->images as $image)
                 <div class="carousel-item ratio ratio-4x3 @if($loop->first) active @endif">
                     <img src="{{ $image->getUrl() }}" class="d-block w-100 h-100 object-fit-contain"
@@ -34,10 +22,21 @@
                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
                 <span class="visually-hidden">{{ __('ui.next') }}</span>
             </button>
+
+            <div class="carousel-indicators article-thumbs position-static d-flex justify-content-start gap-2 m-0 mt-3">
+                @foreach($article->images as $image)
+                    <button type="button" data-bs-target="#{{ $carouselId }}" data-bs-slide-to="{{ $loop->index }}"
+                            class="article-thumb rounded-2 border overflow-hidden p-0 @if($loop->first) active @endif"
+                            @if($loop->first) aria-current="true" @endif
+                            aria-label="{{ __('ui.imageAlt', ['number' => $loop->iteration, 'title' => $article->title]) }}">
+                        <img src="{{ $image->hasCrop(400, 300) ? $image->getUrl(400, 300) : $image->getUrl() }}" class="w-100 h-100 object-fit-cover" alt="">
+                    </button>
+                @endforeach
+            </div>
         @endif
     </div>
 @else
-    <div class="ratio ratio-4x3 rounded-4 overflow-hidden bg-body-secondary">
+    <div class="ratio ratio-4x3 rounded-3 border bg-body-tertiary">
         <div class="d-flex align-items-center justify-content-center">
             <i class="fa-solid fa-thumbtack-slash fs-5" aria-hidden="true"></i>
         </div>

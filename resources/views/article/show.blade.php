@@ -1,24 +1,30 @@
 <x-layouts.app :title="$article->title">
 
-    <div class="container my-5">
+    <div class="container my-4 my-lg-5">
 
-        <div class="row g-4 g-lg-5">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb small mb-0">
+                <li class="breadcrumb-item"><a href="{{ route('homepage') }}" class="link-secondary">{{ __('ui.home') }}</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('article.byCategory', $article->category) }}" class="link-secondary">{{ __("ui.{$article->category->name}") }}</a></li>
+                <li class="breadcrumb-item active text-truncate" aria-current="page">{{ $article->title }}</li>
+            </ol>
+        </nav>
+
+        <div class="row g-4 g-xl-5">
 
             <div class="col-12 col-lg-7">
-                <div class="position-relative">
-                    <x-article.carousel :article="$article"/>
-                    <span class="price-tag-wrap position-absolute z-2">
-                        <span class="price-tag position-relative d-inline-block text-primary fs-3 lh-sm text-nowrap">{{ number_format($article->price, 2, ',', '.') }} €</span>
-                    </span>
-                </div>
+                <x-article.carousel :article="$article"/>
             </div>
 
-            <div class="col-12 col-lg-5 d-flex flex-column gap-4">
-                <div class="pt-3 pt-lg-0">
-                    <x-article.details :article="$article" :show-meta="false" :show-price="false"/>
-                </div>
+            <div class="col-12 col-lg-5">
                 <x-article.aside :article="$article"/>
             </div>
+
+            <section class="col-12 col-lg-7" aria-labelledby="article-description">
+                <h2 id="article-description" class="fs-5 mb-2">{{ __('ui.formDescription') }}</h2>
+                <p class="mb-2 article-description">{{ $article->description }}</p>
+                <p class="small text-body-secondary mb-0">{{ __('ui.publishedOn', ['date' => $article->created_at->translatedFormat('j F Y')]) }}</p>
+            </section>
 
         </div>
 

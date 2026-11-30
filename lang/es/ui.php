@@ -279,7 +279,6 @@ return [
     'explore' => 'Explorar',
 
     // annunci e revisione
-    'imageProcessing' => 'Procesando imagen',
     'reviewQueue' => 'Cola de revisión',
     'queueNewListings' => 'anuncio nuevo|anuncios nuevos',
     'queueEdits' => 'modificación|modificaciones',
@@ -329,4 +328,11 @@ return [
     'backToLogin' => 'Volver al inicio de sesión',
     'resetPasswordTitle' => 'Restablece tu contraseña',
     'resetPassword' => 'Restablecer contraseña',
+
+    // card e dettaglio annuncio
+    'shippingShort' => 'Envío',
+    'pickupShort' => 'Recogida en mano',
+    'browseCategories' => 'Explora las categorías',
+    'publishedOn' => 'Publicado el :date',
+    'home' => 'Inicio',
 ];

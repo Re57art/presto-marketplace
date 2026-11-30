@@ -1,13 +1,10 @@
 @props(['article', 'fluid' => false])
 
 <div class="{{ $fluid ? 'h-100 w-100' : '' }}">
-    <div class="card article-card position-relative h-100 border-0 rounded-4 overflow-hidden {{ $fluid ? 'w-100' : 'article-card-fixed' }}">
+    <div class="article-card position-relative h-100 d-flex flex-column {{ $fluid ? 'w-100' : 'article-card-fixed' }}">
 
-        <div class="position-relative">
+        <div class="position-relative rounded-3 overflow-hidden">
             <x-article.card-image :article="$article"/>
-            <span class="price-tag-wrap position-absolute z-2">
-                <span class="price-tag position-relative d-inline-block text-primary fs-5 lh-sm text-nowrap">{{ number_format($article->price, 2, ',', '.') }} €</span>
-            </span>
         </div>
         <livewire:favorite-button
                 :article="$article"
@@ -15,20 +12,25 @@
                 :key="'favorite-card-' . $article->id"
                 class="position-absolute top-0 end-0 m-2 z-3 favorite-button"/>
 
-        <div class="card-body d-flex flex-column pt-4">
-            <h3 class="card-title fs-5 article-card-title">
+        <div class="d-flex flex-column flex-grow-1 pt-2">
+            <a href="{{ route('article.byCategory', $article->category) }}"
+               class="small text-body-secondary text-decoration-none text-truncate position-relative z-2">{{ __("ui.{$article->category->name}") }}</a>
+            <p class="fw-bold fs-5 lh-sm my-1">{{ number_format($article->price, 2, ',', '.') }} €</p>
+            <h3 class="fs-6 fw-normal lh-sm article-card-title mb-1">
                 <a href="{{ route('article.show', $article) }}"
-                   class="stretched-link text-body">{{ $article->title }}</a>
+                   class="stretched-link text-body text-decoration-none">{{ $article->title }}</a>
             </h3>
-            <div class="d-flex align-items-center gap-2 small text-body mt-auto">
-                <a href="{{ route('article.search', ['city' => $article->city]) }}"
-                   class="text-truncate text-decoration-none text-body position-relative z-2">
-                    <i class="fa-solid fa-location-dot me-1" aria-hidden="true"></i>{{ $article->city }}
-                </a>
-                <span aria-hidden="true">|</span>
-                <a href="{{ route('article.byCategory', $article->category) }}"
-                   class="fst-italic fw-bold text-decoration-none text-body position-relative z-2 flex-shrink-0">{{ __("ui.{$article->category->name}") }}</a>
-            </div>
+            <p class="d-flex gap-1 small text-body-secondary mt-auto mb-0">
+                <span class="text-truncate">{{ $article->city }}</span>
+                <span aria-hidden="true">·</span>
+                @if($article->delivery_shipping)
+                    <span class="text-success-emphasis text-nowrap flex-shrink-0">
+                        <i class="fa-solid fa-truck-fast me-1" aria-hidden="true"></i>{{ __('ui.shippingShort') }}
+                    </span>
+                @else
+                    <span class="text-nowrap flex-shrink-0">{{ __('ui.pickupShort') }}</span>
+                @endif
+            </p>
         </div>
     </div>
 </div>

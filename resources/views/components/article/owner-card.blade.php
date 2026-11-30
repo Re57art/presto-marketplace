@@ -1,25 +1,21 @@
 @props(['article'])
 
-<div class="card article-card rounded-4 overflow-hidden h-100 border-0">
-    <div class="position-relative">
+<div class="article-card h-100 d-flex flex-column">
+    <div class="position-relative rounded-3 overflow-hidden">
         <x-article.card-image :article="$article"/>
-        <span class="price-tag-wrap position-absolute z-2">
-            <span class="price-tag position-relative d-inline-block text-primary fs-5 lh-sm text-nowrap">{{ number_format($article->price, 2, ',', '.') }} €</span>
-        </span>
-        <div class="position-absolute top-0 start-0 m-2">
-            <x-article.status-badge :article="$article"/>
-        </div>
     </div>
 
-    <div class="card-body d-flex flex-column pt-4">
-        <h2 class="card-title fs-5 article-card-title">
+    <div class="d-flex flex-column flex-grow-1 pt-2">
+        <x-article.status-badge :article="$article"/>
+        <p class="fw-bold fs-5 lh-sm my-1">{{ number_format($article->price, 2, ',', '.') }} €</p>
+        <h2 class="fs-6 fw-normal lh-sm article-card-title mb-1">
             @if($article->is_accepted)
-                <a href="{{ route('article.show', $article) }}" class="text-body">{{ $article->title }}</a>
+                <a href="{{ route('article.show', $article) }}" class="text-body text-decoration-none">{{ $article->title }}</a>
             @else
                 {{ $article->title }}
             @endif
         </h2>
-        <p class="card-text small article-card-title mb-3">{{ $article->description }}</p>
+        <p class="small text-body-secondary article-card-title mb-3">{{ $article->description }}</p>
 
         <div class="d-flex gap-2 mt-auto">
             <a href="{{ route('article.edit', $article) }}" class="btn btn-sm btn-secondary">

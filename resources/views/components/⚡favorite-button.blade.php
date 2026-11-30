@@ -66,7 +66,7 @@ new class extends Component
         <button
             type="button"
             wire:click="toggleFavorite"
-            class="btn favorite-button-aside rounded-pill fw-semibold
+            class="btn btn-lg favorite-button-aside
                 {{ $isFavorite ? 'favorite-button-aside--active' : 'favorite-button-aside--inactive' }}"
             aria-label="{{ $isFavorite 
                         ? __('ui.removeFromFavorites') 

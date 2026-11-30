@@ -1,10 +1,10 @@
-<div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+<p class="small text-body-secondary text-center mt-3 mb-0">
     @forelse($image->labels ?? [] as $label)
-        <span class="badge rounded-pill bg-dark">#{{ $label }}</span>
+        <span class="me-2">#{{ $label }}</span>
     @empty
-        <span class="badge rounded-pill text-bg-light">{{ __('ui.noLabels') }}</span>
+        {{ __('ui.noLabels') }}
     @endforelse
-</div>
+</p>
 
 <hr class="my-3">
 

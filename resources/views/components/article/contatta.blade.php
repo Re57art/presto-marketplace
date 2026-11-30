@@ -54,7 +54,7 @@
 
                         <input
                                 type="text"
-                                class="form-control rounded-pill"
+                                class="form-control"
                                 id="subject-{{ $article->id }}"
                                 name="subject"
                                 placeholder="{{ __('ui.subjectPlaceholder') }}"
@@ -83,14 +83,14 @@
 
                     <button
                             type="button"
-                            class="btn btn-primary rounded-pill fw-semibold"
+                            class="btn btn-primary fw-semibold"
                             data-bs-dismiss="modal">
                         {{ __('ui.cancel') }}
                     </button>
 
                     <button
                             type="button"
-                            class="btn btn-secondary rounded-pill px-4 fw-semibold"
+                            class="btn btn-secondary px-4 fw-semibold"
                             onclick="simulaInvioContatta('{{ $article->id }}')">
                         {{ __('ui.send') }}
                     </button>

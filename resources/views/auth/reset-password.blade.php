@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('ui.resetPasswordTitle')">
     <div class="container">
         <div class="row">
-            <div class="col-lg-6 my-5 mx-auto card-login rounded-5 shadow p-4 p-md-5">
+            <div class="col-lg-6 my-5 mx-auto card-login rounded-5 p-4 p-md-5">
                 <h1 class="text-secondary">{{ __('ui.resetPasswordTitle') }}</h1>
 
                 <form action="{{ route('password.update') }}" method="POST" class="mt-5">

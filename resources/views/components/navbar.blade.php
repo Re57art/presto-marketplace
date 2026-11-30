@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm {{ $showSearch ? 'search-attached' : '' }}">
+<nav class="navbar navbar-expand-lg bg-body sticky-top border-bottom {{ $showSearch ? 'search-attached' : '' }}">
     <div class="container">
 
         {{-- mobile hamburger di navigazione (sinistra) --}}

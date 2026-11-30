@@ -1,32 +1,17 @@
-@props(['article', 'showMeta' => true, 'showPrice' => true])
+@props(['article'])
 
-    <div>
-        <h1 class="">{{ $article->title }}</h1>
-        <div class="d-flex gap-3">
-            @if($showMeta)
-                <p class="d-flex align-items-center gap-2">
-                    <i class="fa-solid fa-location-dot"></i>{{ $article->city }}
-                </p>
-                <p>|</p>
-            @endif
-            <a href="{{ route('article.byCategory', $article->category) }}"
-               class="fst-italic fw-bold fs-6 text-decoration-none text-body">{{ __("ui.{$article->category->name}") }}</a>
-        </div>
-
-        <p class="my-2">{{ $article->description }}</p>
-
-        @if($showMeta)
-            <p class="mt-3">
-                <span class="fw-bold">{{ __('ui.availableForDelivery') }}:</span>
-                @if($article->delivery_shipping)
-                    {{ __('ui.yes')}}
-                @else
-                    {{ __('ui.no')}}
-                @endif
-            </p>
+<div>
+    <p class="small text-body-secondary mb-1">{{ __("ui.{$article->category->name}") }}</p>
+    <p class="fw-bold fs-2 lh-sm mb-1">{{ number_format($article->price, 2, ',', '.') }} €</p>
+    <h2 class="fs-4 fw-semibold mb-2">{{ $article->title }}</h2>
+    <p class="small mb-3 {{ $article->delivery_shipping ? 'text-success-emphasis' : 'text-body-secondary' }}">
+        <span class="text-body-secondary">{{ $article->city }}</span>
+        <span class="text-body-secondary" aria-hidden="true">·</span>
+        @if($article->delivery_shipping)
+            <i class="fa-solid fa-truck-fast me-1" aria-hidden="true"></i>{{ __('ui.shippingShort') }}
+        @else
+            {{ __('ui.pickupShort') }}
         @endif
-
-        @if($showPrice)
-            <p class="fw-bold text-primary fs-4 mt-3">{{ number_format($article->price, 2, ',', '.') }} €</p>
-        @endif
-    </div>
+    </p>
+    <p class="article-description mb-0">{{ $article->description }}</p>
+</div>

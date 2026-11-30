@@ -13,7 +13,7 @@
 
         <x-ui.alerts/>
 
-        <div class="row g-4">
+        <div class="row gx-3 gx-lg-4 gy-4 gy-lg-5">
             @forelse ($favorites as $article)
                 <div class="col-6 col-md-4 col-lg-3">
                     <x-article.card

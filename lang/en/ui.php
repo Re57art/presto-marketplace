@@ -279,7 +279,6 @@ return [
     'explore' => 'Explore',
 
     // annunci e revisione
-    'imageProcessing' => 'Processing image',
     'reviewQueue' => 'Review queue',
     'queueNewListings' => 'new listing|new listings',
     'queueEdits' => 'edit|edits',
@@ -329,4 +328,11 @@ return [
     'backToLogin' => 'Back to login',
     'resetPasswordTitle' => 'Reset your password',
     'resetPassword' => 'Reset password',
+
+    // card e dettaglio annuncio
+    'shippingShort' => 'Shipping',
+    'pickupShort' => 'Local pickup',
+    'browseCategories' => 'Browse categories',
+    'publishedOn' => 'Listed on :date',
+    'home' => 'Home',
 ];

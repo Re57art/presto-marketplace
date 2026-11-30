@@ -2,7 +2,7 @@
     <div class="container py-5">
         <div class="row g-4">
             <div class="col-12 col-lg-5">
-                <p class="h3 mb-3">Presto<span class="text-primary">.it</span></p>
+                <p class="font-display h3 mb-3">Presto.it</p>
                 <p class="mb-0 col-lg-10">{{ __('ui.footerDescription') }}</p>
             </div>
 

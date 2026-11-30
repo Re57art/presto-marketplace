@@ -16,7 +16,7 @@
 
         <x-ui.alerts/>
 
-        <div class="row g-4">
+        <div class="row gx-3 gx-lg-4 gy-4 gy-lg-5">
             @forelse ($articles as $article)
                 <div class="col-12 col-sm-6 col-lg-4">
                     <x-article.owner-card :article="$article"/>

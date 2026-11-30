@@ -4,11 +4,11 @@
             <h1 class="mb-0">{{ __('ui.revisorDashboard') }}</h1>
             <ul class="list-inline mb-0" aria-label="{{ __('ui.reviewQueue') }}">
                 <li class="list-inline-item">
-                    <span class="badge rounded-pill text-bg-primary fs-6">{{ $pendingArticles }}</span>
+                    <strong>{{ $pendingArticles }}</strong>
                     {{ trans_choice('ui.queueNewListings', $pendingArticles) }}
                 </li>
                 <li class="list-inline-item ms-3">
-                    <span class="badge rounded-pill text-bg-warning fs-6">{{ $pendingRevisions }}</span>
+                    <strong>{{ $pendingRevisions }}</strong>
                     {{ trans_choice('ui.queueEdits', $pendingRevisions) }}
                 </li>
             </ul>
