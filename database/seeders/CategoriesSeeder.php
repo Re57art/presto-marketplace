@@ -4,12 +4,9 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class CategoriesSeeder extends Seeder
 {
-
-
     protected array $categories = [
         'Elettronica',
         'Abbigliamento',
@@ -20,7 +17,7 @@ class CategoriesSeeder extends Seeder
         'Animali Domestici',
         'Libri e Riviste',
         'Accessori',
-        'Motori'
+        'Motori',
     ];
 
     public function run(): void

@@ -15,6 +15,15 @@ export default defineConfig({
         }),
 
     ],
+    // Bootstrap 5.3 usa ancora @import e le vecchie funzioni Sass: nascondiamo i warning delle dipendenze
+    css: {
+        preprocessorOptions: {
+            scss: {
+                quietDeps: true,
+                silenceDeprecations: ['import', 'if-function', 'global-builtin', 'color-functions'],
+            },
+        },
+    },
     server: {
         watch: {
             ignored: ['**/storage/framework/views/**'],
